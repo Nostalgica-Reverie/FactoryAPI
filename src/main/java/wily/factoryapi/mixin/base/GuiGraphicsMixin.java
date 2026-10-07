@@ -28,7 +28,11 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 //? if <1.21.6 {
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
+//? if <26.4 {
 import net.minecraft.client.renderer.texture.AbstractTexture;
+//?} else {
+/*import net.minecraft.client.renderer.texture.TextureHandle;
+*///?}
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -307,10 +311,12 @@ public abstract class GuiGraphicsMixin implements FactoryGuiGraphics.Accessor {
         }
         *///?} else {
         private void innerBlit(RenderPipeline pipeline, net.minecraft.resources.Identifier resourceLocation, int i, int j, int k, int l, int z, float f, float g, float h, float m, int n) {
+            //~ if >=26.4 'AbstractTexture' -> 'TextureHandle'
             AbstractTexture texture = minecraft.getTextureManager().getTexture(resourceLocation);
+            //~ if >=26.4 'getTextureView' -> 'textureView'
             GpuTextureView gpuTextureView = texture.getTextureView();
             //? if >=26.1 {
-            GuiGraphicsMixin.this.innerBlit(pipeline, gpuTextureView, texture.getSampler(), i, k, j, l, f, g, h, m, n);
+            GuiGraphicsMixin.this.innerBlit(pipeline, gpuTextureView, texture./*? if >=26.4 {*//*sampler*//*?} else {*/getSampler/*?}*/(), i, k, j, l, f, g, h, m, n);
             //?} else {
             /*submitBlit(pipeline, gpuTextureView, /^?if >=1.21.11 {^/texture.getSampler(),/^?}^/ i, k, j, l, f, g, h, m, n);
             *///?}

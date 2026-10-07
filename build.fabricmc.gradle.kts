@@ -4,8 +4,8 @@ plugins {
 }
 
 val projectVersion = stonecutter.current.version
-val semver = if (stonecutter.current.version == "26.4") "26.4-alpha.1" else stonecutter.current.version
-val realver = if (stonecutter.current.version == "26.4") "26.4-snapshot-1" else stonecutter.current.version
+val semver = if (stonecutter.current.version == "26.4") "26.4-alpha.3" else stonecutter.current.version
+val realver = if (stonecutter.current.version == "26.4") "26.4-snapshot-3" else stonecutter.current.version
 
 platform {
 	loader = "fabric"
@@ -66,7 +66,8 @@ dependencies {
 	minecraft("com.mojang:minecraft:${realver}")
 	implementation(libs.fabric.loader)
 	implementation("net.fabricmc.fabric-api:fabric-api:${prop("fabric_api_version")}")
-	implementation("com.terraformersmc:modmenu:${prop("modmenu_version")}")
+	if (projectVersion != "26.4") implementation("com.terraformersmc:modmenu:${prop("modmenu_version")}")
+	else compileOnly("com.terraformersmc:modmenu:${prop("modmenu_version")}")
 	include(api("teamreborn:energy:${prop("team_reborn_energy_version")}") {
 		exclude(group = "net.fabricmc.fabric-api")
 		exclude(group = "net.fabricmc.fabric-loader")

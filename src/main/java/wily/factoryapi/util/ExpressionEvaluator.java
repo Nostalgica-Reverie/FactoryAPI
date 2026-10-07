@@ -238,7 +238,7 @@ public record ExpressionEvaluator(String expression, List<Token> tokens, Stack<V
                 case "pow" -> Value.of(Math.pow(args.get(0).value().doubleValue(),args.get(1).value().doubleValue()));
                 case "min" -> integers() ? Value.of(Math.min(args.get(0).value().intValue(), args.get(1).value().intValue())) : Value.of(Math.min(args.get(0).value().doubleValue(), args.get(1).value().doubleValue()));
                 case "max" -> integers() ? Value.of(Math.max(args.get(0).value().intValue(), args.get(1).value().intValue())) : Value.of(Math.max(args.get(0).value().doubleValue(), args.get(1).value().doubleValue()));
-                case "clamp" -> integers() ? Value.of(Mth.clamp(args.get(0).value().intValue(), args.get(1).value().intValue(), args.get(2).value().intValue())) : Value.of(Mth.clamp(args.get(0).value().doubleValue(), args.get(1).value().doubleValue(), args.get(2).value().doubleValue()));
+                case "clamp" -> integers() ? Value.of(/*? if >=26.4 {*//*Math*//*?} else {*/Mth/*?}*/.clamp(args.get(0).value().intValue(), args.get(1).value().intValue(), args.get(2).value().intValue())) : Value.of(/*? if >=26.4 {*//*Math*//*?} else {*/Mth/*?}*/.clamp(args.get(0).value().doubleValue(), args.get(1).value().doubleValue(), args.get(2).value().doubleValue()));
                 default -> throw new IllegalArgumentException("Unsupported function: " + type);
             };
         }
