@@ -156,6 +156,13 @@ import java.util.function.Consumer;
 import java.util.function.Function;
 import java.util.function.Supplier;
 
+//? if >=26.4 {
+/*import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.ResourceKey;
+*///?}
+
 
 public class FactoryAPIClient {
     public static final net.minecraft.resources.Identifier BLOCK_ATLAS = FactoryAPI.vanillaIdentifier("textures/atlas/blocks.png");
@@ -491,6 +498,7 @@ public class FactoryAPIClient {
     }
 
     public static void registerMenuScreen(Consumer<MenuScreenRegister> registry) {
+        //? if <26.4 {
         //? if fabric {
         registry.accept(MenuScreens::register);
         //?} elif forge || (<1.20.4 && neoforge) {
@@ -499,6 +507,14 @@ public class FactoryAPIClient {
         /*FactoryAPIPlatform.getModEventBus().addListener(RegisterMenuScreensEvent.class, e->registry.accept(e::register));
         *///?} else
         //throw new AssertionError();
+        //?} else {
+        /*registry.accept(new MenuScreenRegister() {
+            @Override
+            public <H extends AbstractContainerMenu, S extends Screen & MenuAccess<H>> void register(MenuType<? extends H> type, MenuScreens.ScreenConstructor<H, S> factory) {
+                Registry.register(BuiltInClientRegistries.MENU_SCREEN, ResourceKey.create(ClientRegistries.MENU_SCREEN, Objects.requireNonNull(BuiltInRegistries.MENU.getKey(type), () -> "Unregistered menu type: " + type)), factory);
+            }
+        });
+        *///?}
     }
 
     public static void registerBlockColor(Consumer<BiConsumer</*? if >=26.1 {*/List<BlockTintSource>/*?} else {*//*BlockColor*//*?}*/, Block>> registry) {
@@ -564,6 +580,7 @@ public class FactoryAPIClient {
     }
 
     public static <T extends Entity> void registerEntityRenderer(Supplier<? extends EntityType<? extends T>> type, EntityRendererProvider<T> provider) {
+        //? if <26.4 {
         //? if fabric {
         EntityRendererRegistry.register(type.get(), provider);
         //?} else if (forge && <1.21.6) || neoforge {
@@ -574,6 +591,9 @@ public class FactoryAPIClient {
         /*EntityRenderersEvent.RegisterRenderers.BUS.addListener(e-> e.registerEntityRenderer(type.get(),provider));
         *///?} else
         /*throw new AssertionError();*/
+        //?} else {
+        /*Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type.get())), provider);
+        *///?}
     }
 
     public static void registerLayerDefinition(ModelLayerLocation location, Supplier<LayerDefinition> definition) {

@@ -4,8 +4,8 @@ plugins {
 }
 
 val projectVersion = stonecutter.current.version
-val semver = if (stonecutter.current.version == "26.4") "26.4-alpha.3" else stonecutter.current.version
-val realver = if (stonecutter.current.version == "26.4") "26.4-snapshot-3" else stonecutter.current.version
+val semver = if (stonecutter.current.version == "26.4") "26.4-alpha.4" else stonecutter.current.version
+val realver = if (stonecutter.current.version == "26.4") "26.4-snapshot-4" else stonecutter.current.version
 
 platform {
 	loader = "fabric"
