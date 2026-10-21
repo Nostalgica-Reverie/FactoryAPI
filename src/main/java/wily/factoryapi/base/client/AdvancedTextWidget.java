@@ -130,7 +130,7 @@ public class AdvancedTextWidget extends SimpleLayoutRenderable implements GuiEve
 
     //? if >=26.1 {
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
         int actualHeight = getY();
         for (int i1 = 0; i1 < lines.size(); i1++) {
             int lineHeight = heightPerLine[i1];

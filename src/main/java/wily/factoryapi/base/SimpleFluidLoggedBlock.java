@@ -59,7 +59,7 @@ public interface SimpleFluidLoggedBlock extends BucketPickup, LiquidBlockContain
     }
     default FluidState getSimpleFluidState(BlockState state) {
         FluidState f = BLOCK_LOGGABLE_FLUIDS_SUPPLIER.get( state.getValue(FLUIDLOGGED())).get().defaultFluidState();
-        return f.getType() instanceof FlowingFluid g ? g.getSource() : f;
+        return f.getType() instanceof FlowingFluid g ? g.getSource(/*? if <26.4 {*/false/*?}*/) : f;
     }
 
     default BlockState getStateForPlacement(BlockState state,BlockPlaceContext ctx) {
@@ -73,7 +73,7 @@ public interface SimpleFluidLoggedBlock extends BucketPickup, LiquidBlockContain
             if (!blockState.canSurvive(levelAccessor, blockPos)) {
                 levelAccessor.destroyBlock(blockPos, true);
             }
-            return new ItemStack(f.getBucket());
+            return new ItemStack(/*? if >=26.4 {*//*levelAccessor.registryAccess().getOrThrow(*//*?}*/f.getBucket()/*? if >=26.4 {*//*).value()*//*?}*/);
         } else {
             return ItemStack.EMPTY;
         }

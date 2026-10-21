@@ -8,6 +8,7 @@ import org.spongepowered.asm.mixin.gen.Invoker;
 
 @Mixin(RenderPipelines.class)
 public interface RenderPipelinesAccessor {
+    //~ if >=26.4 'register' -> 'precompiled'
     @Invoker("register")
     static RenderPipeline register(RenderPipeline renderPipeline) {
         return renderPipeline;

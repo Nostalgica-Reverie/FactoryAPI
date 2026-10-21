@@ -378,6 +378,9 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				string(eval(current.version, ">=26.4"), "!renaming_26_4") {
 					replace("Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;", "Lcom/mojang/blaze3d/pipeline/RenderPipeline;")
 				}
+				string(eval(current.version, ">=26.4"), "!renaming_26_4") {
+					replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")
+				}
 			}
 		}
 	}

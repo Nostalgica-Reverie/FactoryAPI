@@ -71,7 +71,7 @@ public abstract class AbstractWidgetMixin implements WidgetAccessor, GuiEventLis
 
     //? if >=26.1 {
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    public void extractRenderState(GuiGraphicsExtractor arg, int i, int j, float f, CallbackInfo ci) {
+    public void extractRenderState(GuiGraphicsExtractor arg/*? if <26.4 {*/, int i, int j, float f/*?}*/, CallbackInfo ci) {
         if (visibility.isPresent()) visible = visibility.get();
     }
     //?} else {

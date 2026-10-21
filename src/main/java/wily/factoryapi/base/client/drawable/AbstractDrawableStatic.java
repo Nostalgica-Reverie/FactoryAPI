@@ -105,7 +105,11 @@ public abstract class AbstractDrawableStatic<D extends AbstractDrawableStatic<D,
     //? if >=26.1 {
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+        //? if >=26.4 {
+        /*int mouseX = graphics.mouseX();
+        int mouseY = graphics.mouseY();
+        *///?}
         if (!visible.get()) return;
         hovered = inMouseLimit(mouseX, mouseY);
         draw(graphics);

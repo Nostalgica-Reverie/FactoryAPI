@@ -272,7 +272,7 @@ public class FactoryAPIClient {
         preTick(m-> SECURE_EXECUTOR.executeAll());
         FactoryGuiElement.HOTBAR.post().register(graphics -> UIAccessor.of(FactoryScreenUtil.getGuiOrHud(Minecraft.getInstance())).getChildrenRenderables().forEach(r -> {
             //? if >=26.1 {
-            r.extractRenderState(graphics, 0, 0, getPartialTick());
+            r.extractRenderState(graphics/*? if <26.4 {*/, 0, 0, getPartialTick()/*?}*/);
             //?} else {
             /*r.render(graphics, 0, 0, getPartialTick());
             *///?}
