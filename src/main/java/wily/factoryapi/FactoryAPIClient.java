@@ -22,6 +22,9 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 /*import net.minecraft.client.color.item.ItemColor;
 *///?}
 //? if >=1.21.2 {
+//? if >=26.4 {
+/*import net.minecraft.client.renderer.special.SpecialModelRenderer;
+*///?}
 import net.minecraft.util.profiling.Profiler;
 //?}
 //? if >=1.21.6 {
@@ -322,7 +325,11 @@ public class FactoryAPIClient {
         IFactoryItemClientExtension.map.forEach(((item, iFactoryItemClientExtension) -> {
             IFactoryBlockEntityWLRenderer renderer = iFactoryItemClientExtension.getCustomRenderer();
             if (renderer == null) return;
+            //? if <26.4 {
             SpecialModelRenderersAccessor.getIdMapper().put(BuiltInRegistries.ITEM.getKey(item), renderer.createUnbakedCodec());
+            //?} else {
+            /*Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, BuiltInRegistries.ITEM.getKey(item), (MapCodec<? extends SpecialModelRenderer.Unbaked<?>>) (Object) renderer.createUnbakedCodec());
+            *///?}
         }));
         //?}
     }

@@ -10,9 +10,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ItemModels.class)
 public interface ItemModelsAccessor {
+    //? if <26.4 {
     @Accessor("ID_MAPPER")
     static ExtraCodecs.LateBoundIdMapper<net.minecraft.resources.Identifier, MapCodec<? extends ItemModel.Unbaked>> getIdMapper() {
         return null;
     }
+    //?}
 }
 //?}

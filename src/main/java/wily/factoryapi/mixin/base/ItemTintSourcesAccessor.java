@@ -10,9 +10,11 @@ import org.spongepowered.asm.mixin.gen.Accessor;
 
 @Mixin(ItemTintSources.class)
 public interface ItemTintSourcesAccessor {
+    //? if <26.4 {
     @Accessor("ID_MAPPER")
     static ExtraCodecs.LateBoundIdMapper<net.minecraft.resources.Identifier, MapCodec<? extends ItemTintSource>> getIdMapper() {
         return null;
     }
+    //?}
 }
 //?}
