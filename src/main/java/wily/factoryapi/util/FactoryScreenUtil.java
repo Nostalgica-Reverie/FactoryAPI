@@ -143,8 +143,8 @@ public class FactoryScreenUtil {
     }
     //?}
 
-    public static void playButtonDownSound(float grave) {
-        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, grave));
+    public static void playButtonDownSound(float pitch) {
+        Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, pitch/*? if >=26.4 {*/, 1.0f/*?}*/));
     }
 
     public static boolean isMouseOver(double mouseX, double mouseY, int posX, int posY, int sizeX, int sizeY){

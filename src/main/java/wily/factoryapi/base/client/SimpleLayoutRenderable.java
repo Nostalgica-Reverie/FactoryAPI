@@ -29,8 +29,8 @@ public abstract class SimpleLayoutRenderable implements Renderable, LayoutElemen
         return new SimpleLayoutRenderable() {
             //? if >=26.1 {
             @Override
-            public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-                simpleRender.apply(this).extractRenderState(graphics, mouseX, mouseY, a);
+            public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+                simpleRender.apply(this).extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
             }
             //?} else {
             /*@Override
@@ -51,7 +51,7 @@ public abstract class SimpleLayoutRenderable implements Renderable, LayoutElemen
         return new SimpleLayoutRenderable(width, height) {
             //? if >=26.1 {
             @Override
-            public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+            public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
                 graphics.text(Minecraft.getInstance().font, message, getX() + xOffset, getY() + yOffset, color, shadow);
             }
             //?} else {

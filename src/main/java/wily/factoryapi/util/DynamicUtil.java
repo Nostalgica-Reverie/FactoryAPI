@@ -6,18 +6,22 @@ import com.google.common.cache.LoadingCache;
 import com.mojang.datafixers.util.Either;
 import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.*;
-//? >1.20.5
-import net.minecraft.core.component.DataComponentPatch;
-import com.mojang.serialization.codecs.RecordCodecBuilder;
+//? if >1.20.5 {
+import net.minecraft.core.component.*;
+//?}
+import net.minecraft.core.*;
 //? if >1.20.1 {
 import net.minecraft.network.chat.ComponentSerialization;
 //?}
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.Util;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.RegistryOps;
-import net.minecraft.resources.Identifier;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -31,6 +35,7 @@ import wily.factoryapi.base.ArbitrarySupplier;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.Stream;
 
 public class DynamicUtil {
     public static final ListMap<net.minecraft.resources.Identifier, ArbitrarySupplier<ItemStack>> COMMON_ITEMS = new ListMap<>();
@@ -43,6 +48,8 @@ public class DynamicUtil {
         return i;
     }).orElse(ItemStack.EMPTY)));
     public static final LoadingCache<DynamicOps<?>,RegistryOps<?>> REGISTRY_OPS_CACHE = CacheBuilder.newBuilder().build(CacheLoader.from(o->RegistryOps.create(o, FactoryAPIPlatform.getRegistryAccess())));
+    //? if >=26.1
+    private static boolean itemComponentsBound;
 
     public static final Codec<Vec3> VEC3_OPTIONAL_CODEC = RecordCodecBuilder.create(i -> i.group(Codec.DOUBLE.fieldOf("x").orElse(0d).forGetter(Vec3::x),Codec.DOUBLE.fieldOf("y").orElse(0d).forGetter(Vec3::y),Codec.DOUBLE.fieldOf("z").orElse(0d).forGetter(Vec3::z)).apply(i, Vec3::new));
     public static final Codec<Vec3> VEC3_OBJECT_CODEC = Codec.either(VEC3_OPTIONAL_CODEC, Vec3.CODEC).xmap(e-> e.map(v->v,v->v), Either::right);
@@ -67,6 +74,8 @@ public class DynamicUtil {
     public static ArbitrarySupplier<ItemStack> getItemFromDynamic(Dynamic<?> element, boolean allowData) {
         return element.get("common_item").asString().map(s->COMMON_ITEMS.get(net.minecraft.resources.Identifier.tryParse(s))).result().orElseGet(()-> {
             Pair<Dynamic<?>,Boolean> pair = Pair.of(element,allowData);
+            //? if >=26.1
+            bindItemComponents();
             DYNAMIC_ITEMS_CACHE.refresh(pair);
             return ()-> DYNAMIC_ITEMS_CACHE.getUnchecked(pair);
         });
@@ -84,4 +93,99 @@ public class DynamicUtil {
         return /*? if <=1.20.1 {*/ /*ExtraCodecs.COMPONENT *//*?} else {*/ ComponentSerialization.CODEC/*?}*/;
     }
 
+    //? if >=26.1 {
+    private static void bindItemComponents() {
+        if (itemComponentsBound) return;
+        BuiltInRegistries.DATA_COMPONENT_INITIALIZERS
+                .build(new PreviewRegistryAccess(RegistryAccess.fromRegistryOfRegistries(BuiltInRegistries.REGISTRY)))
+                .stream()
+                .filter(pending -> pending.key().equals(Registries.ITEM))
+                .forEach(DataComponentInitializers.PendingComponents::apply);
+        itemComponentsBound = true;
+    }
+
+    private record PreviewRegistryAccess(HolderLookup.Provider registries) implements HolderLookup.Provider {
+        @Override
+        public Stream<ResourceKey<? extends Registry<?>>> listRegistryKeys() {
+            return registries.listRegistryKeys();
+        }
+
+        @Override
+        public <T> Optional<? extends HolderLookup.RegistryLookup<T>> lookup(ResourceKey<? extends Registry<? extends T>> key) {
+            return Optional.of(new PreviewRegistryLookup<>(key, registries.lookup(key)));
+        }
+    }
+
+    private record PreviewRegistryLookup<T>(ResourceKey<? extends Registry<? extends T>> key, Optional<? extends HolderLookup.RegistryLookup<T>> registry) implements HolderLookup.RegistryLookup<T> {
+        @Override
+        public Lifecycle registryLifecycle() {
+            return registry.map(HolderLookup.RegistryLookup::registryLifecycle).orElse(Lifecycle.stable());
+        }
+
+        @Override
+        public Optional<Holder.Reference<T>> get(ResourceKey<T> key) {
+            return registry.flatMap(lookup -> lookup.get(key)).or(() -> Optional.of(emptyPreviewHolder(key)));
+        }
+
+        @Override
+        public Optional<HolderSet.Named<T>> get(TagKey<T> key) {
+            return Optional.of(registry.flatMap(lookup -> lookup.get(key)).orElseGet(() -> emptyPreviewTag(key)));
+        }
+
+        @Override
+        public Stream<Holder.Reference<T>> listElements() {
+            return registry.map(HolderLookup.RegistryLookup::listElements).orElseGet(Stream::empty);
+        }
+
+        @Override
+        public Stream<HolderSet.Named<T>> listTags() {
+            return registry.map(HolderLookup.RegistryLookup::listTags).orElseGet(Stream::empty);
+        }
+    }
+
+    private static class PreviewHolderSet<T> extends HolderSet.Named<T> {
+        PreviewHolderSet(HolderOwner<T> owner, TagKey<T> key) {
+            super(owner, key);
+        }
+
+        @Override
+        public List<Holder<T>> contents() {
+            return List.of();
+        }
+
+        @Override
+        public boolean isBound() {
+            return true;
+        }
+
+        @Override
+        public boolean contains(Holder<T> holder) {
+            return false;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            return this == obj || obj instanceof HolderSet.Named<?> named && key().equals(named.key());
+        }
+
+        @Override
+        public int hashCode() {
+            return key().hashCode();
+        }
+    }
+
+
+    private static <T> HolderSet.Named<T> emptyPreviewTag(TagKey<T> key) {
+        return new PreviewHolderSet<>(new PreviewHolderOwner<>(), key);
+    }
+
+    private static <T> Holder.Reference<T> emptyPreviewHolder(ResourceKey<T> key) {
+        Holder.Reference<T> holder = Holder.Reference.createStandAlone(new PreviewHolderOwner<>(), key);
+        holder.bindComponents(DataComponentMap.EMPTY);
+        return holder;
+    }
+
+    private record PreviewHolderOwner<T>() implements HolderOwner<T> {
+    }
+    //?}
 }

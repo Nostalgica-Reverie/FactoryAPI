@@ -4,6 +4,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import org.apache.commons.lang3.ArrayUtils;
 import org.jetbrains.annotations.Nullable;
@@ -16,7 +17,7 @@ public interface IFactoryExpandedStorage extends IFactoryStorage {
         if (this instanceof BlockEntity be) side.put(blockSide.blockStateToFacing(be.getBlockState()), replacement);
     }
 
-    default NonNullList<FactoryItemSlot> getSlots(@Nullable Player player){
+    default NonNullList<Slot> getSlots(@Nullable Player player){
         return NonNullList.create();
     }
 
@@ -26,11 +27,12 @@ public interface IFactoryExpandedStorage extends IFactoryStorage {
 
     default Map<SlotsIdentifier, int[]> itemSlotsIdentifiers() {
         Map<SlotsIdentifier, int[]> map = new LinkedHashMap<>();
-        for( FactoryItemSlot slot : getSlots(null)){
-            int[] list =  map.getOrDefault(slot.identifier(), new int[]{});
+        for(Slot slot : getSlots(null)){
+            if (!(slot instanceof IHasIdentifier hasIdentifier)) continue;
+            int[] list =  map.getOrDefault(hasIdentifier.identifier(), new int[]{});
             if (ArrayUtils.contains(list,slot.getContainerSlot())) continue;
             list = ArrayUtils.add(list,slot.getContainerSlot());
-            map.put(slot.identifier(),list);
+            map.put(hasIdentifier.identifier(),list);
         }
         return map;
     }

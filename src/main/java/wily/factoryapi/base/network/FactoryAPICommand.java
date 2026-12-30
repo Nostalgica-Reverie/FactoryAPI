@@ -36,46 +36,14 @@ import java.util.Optional;
 import java.util.function.Supplier;
 
 public class FactoryAPICommand {
-    public static class JsonArgument implements ArgumentType<JsonElement> {
-        public static final Map<String, Field> JSON_READER_FIELDS = FactoryAPI.getAccessibleFieldsMap(JsonReader.class,"pos","lineStart");
-        public static int getPos(JsonReader jsonReader) {
-            try {
-                return JSON_READER_FIELDS.get("pos").getInt(jsonReader) - JSON_READER_FIELDS.get("lineStart").getInt(jsonReader) + 1;
-            } catch (IllegalAccessException var2) {
-                throw new IllegalStateException("Couldn't read position of JsonReader", var2);
-            }
-        }
-        private static final Collection<String> EXAMPLES = Arrays.asList("\"hello world\"", "\"\"", "\"{\"text\":\"hello world\"}", "[\"\"]");
-
-        public static JsonElement getJson(CommandContext<CommandSourceStack> commandContext, String string) {
-            return commandContext.getArgument(string, JsonElement.class);
-        }
-
-        public static JsonArgument json() {
-            return new JsonArgument();
-        }
-
-        public JsonElement parse(StringReader stringReader) {
-            JsonElement element;
-            JsonReader jsonReader = new JsonReader(new java.io.StringReader(stringReader.getRemaining()));
-            jsonReader.setLenient(false);
-
-            try {
-                element = Streams.parse(jsonReader);
-            }finally {
-                stringReader.setCursor(stringReader.getCursor() + getPos(jsonReader));
-            }
-            return element;
-        }
-
-        public Collection<String> getExamples() {
-            return EXAMPLES;
-        }
-    }
-
     public static void register(CommandDispatcher<CommandSourceStack> commandDispatcher, CommandBuildContext commandBuildContext) {
-        var command = Commands.literal("factoryapi").requires(commandSourceStack -> commandSourceStack/*? if >=1.21.11 {*/.permissions()/*?}*/.hasPermission(/*? if >=1.21.11 {*/new Permission.HasCommandLevel(PermissionLevel.GAMEMASTERS)/*?} else {*//*2*//*?}*/));
-
+        //? if <1.21.11 {
+        /*var command = Commands.literal("factoryapi").requires(commandSourceStack -> commandSourceStack.hasPermission(2));
+        *///?} else if <26.4 {
+        /*var command = Commands.literal("factoryapi").requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS));
+        *///?} else {
+        var command = Commands.literal("factoryapi").requires(Commands.hasPermission(net.minecraft.commands.CommandPermissionLevels.LEVEL_GAMEMASTERS));
+        //?}
 
         command.then(Commands.literal("display").then(Commands.literal("ui_definition").then(Commands.argument("targets", EntityArgument.players()).then(Commands.argument("ui_definition", CompoundTagArgument.compoundTag()).executes(context -> {
             CommonNetwork.sendToPlayers(EntityArgument.getPlayers(context, "targets"), new UIDefinitionPayload(Optional.empty(), CompoundTagArgument.getCompoundTag(context, "ui_definition")));

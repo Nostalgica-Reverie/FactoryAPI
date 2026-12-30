@@ -52,8 +52,8 @@ public class FactoryConfigScreen extends Screen {
 
     //? if >=26.1 {
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
+        super.extractRenderState(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
         graphics.centeredText(this.font, this.title, this.width / 2, 20, 0xFFFFFFFF);
     }
     //?} else {
@@ -111,8 +111,8 @@ public class FactoryConfigScreen extends Screen {
             }
             //? if >=26.1 {
             @Override
-            public void extractContent(GuiGraphicsExtractor graphics, int mouseX, int mouseY, boolean hovered, float a) {
-                extractContent(graphics, mouseX, mouseY, hovered, a, getContentY());
+            public void extractContent(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY*//*?}*/, boolean hovered/*? if <26.4 {*//*, float a*//*?}*/) {
+                extractContent(graphics/*? if <26.4 {*//*, mouseX, mouseY*//*?}*/, hovered/*? if <26.4 {*//*, a*//*?}*/, getContentY());
             }
             //?} else if >=1.21.9 {
             /*@Override
@@ -127,13 +127,13 @@ public class FactoryConfigScreen extends Screen {
             *///?}
 
             //? if >=26.1 {
-            public void extractContent(GuiGraphicsExtractor graphics, int i, int j, boolean bl, float f, int contentY) {
+            public void extractContent(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int i, int j*//*?}*/, boolean bl/*? if <26.4 {*//*, float f*//*?}*/, int contentY) {
                 int p = 0;
                 int q = this.screen.width / 2 - 155;
 
                 for (AbstractWidget abstractWidget : this.children) {
                     abstractWidget.setPosition(q + p, contentY);
-                    abstractWidget.extractRenderState(graphics, i, j, f);
+                    abstractWidget.extractRenderState(graphics/*? if <26.4 {*//*, i, j, f*//*?}*/);
                     p += 160;
                 }
             }

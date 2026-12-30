@@ -26,7 +26,6 @@ import java.util.function.Consumer;
 public abstract class AbstractWidgetMixin implements WidgetAccessor, GuiEventListener {
     @Shadow protected int height;
 
-    @Shadow public abstract boolean isHoveredOrFocused();
 
     @Shadow public boolean visible;
 
@@ -45,10 +44,21 @@ public abstract class AbstractWidgetMixin implements WidgetAccessor, GuiEventLis
         this.highlightedOverrideSprite = sprite;
     }
 
+    //? if <26.4 {
+    /*@Shadow public abstract boolean isHoveredOrFocused();
+
     @Override
     public net.minecraft.resources.Identifier getSpriteOverride() {
         return isHoveredOrFocused() ? highlightedOverrideSprite : overrideSprite;
     }
+    *///?} else {
+    @Shadow public abstract boolean isHighlighted();
+
+    @Override
+    public net.minecraft.resources.Identifier getSpriteOverride() {
+        return isHighlighted() ? highlightedOverrideSprite : overrideSprite;
+    }
+    //?}
     @Override
     public Consumer<AbstractWidget> getOnPressOverride() {
         return onPressOverride;
@@ -71,7 +81,7 @@ public abstract class AbstractWidgetMixin implements WidgetAccessor, GuiEventLis
 
     //? if >=26.1 {
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    public void extractRenderState(GuiGraphicsExtractor arg, int i, int j, float f, CallbackInfo ci) {
+    public void extractRenderState(GuiGraphicsExtractor arg/*? if <26.4 {*//*, int i, int j, float f*//*?}*/, CallbackInfo ci) {
         if (visibility.isPresent()) visible = visibility.get();
     }
     //?} else {

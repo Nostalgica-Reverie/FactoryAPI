@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.function.Predicate;
 
+@Deprecated(forRemoval = true)
 public class FactoryItemSlot extends Slot implements IHasIdentifier {
     SlotsIdentifier identifier;
 
@@ -26,7 +27,7 @@ public class FactoryItemSlot extends Slot implements IHasIdentifier {
     }
 
     public FactoryItemSlot(Container container, SlotsIdentifier identifier, TransportState transport, int i, int j, int k) {
-        super(container, i, j, k);
+        super(container, i, j, k/*? if >=26.4 {*/, Section.CONTAINER/*?}*/);
         this.identifier = identifier;
         this.transportState = transport;
     }
@@ -37,14 +38,6 @@ public class FactoryItemSlot extends Slot implements IHasIdentifier {
     public FactoryItemSlot withType(Type type){
         this.type = type;
         return this;
-    }
-
-    public int getCustomX(){
-        return x;
-    }
-
-    public int getCustomY(){
-        return y;
     }
 
     public Type getType() {

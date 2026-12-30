@@ -13,6 +13,7 @@ import com.mojang.authlib.services.ProfileResult;
 import com.mojang.realmsclient.client.RealmsClient;
 import com.mojang.realmsclient.gui.RealmsDataFetcher;
 //? if >=26.3 {
+import net.minecraft.SharedConstants;
 import net.minecraft.server.Services;
 import com.mojang.authlib.minecraft.SessionService;
 import com.mojang.authlib.services.MinecraftServicesDiscoveryService;
@@ -198,7 +199,7 @@ public abstract class MinecraftMixin implements MinecraftAccessor {
                 : new YggdrasilAuthenticationService(this.proxy);
         *///?} else {
         SessionService session = Minecraft.getInstance().services().sessionService();
-        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(this.proxy, !this.offlineDeveloperMode);
+        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(this.proxy, !this.offlineDeveloperMode/*? if >=26.4 {*/, SharedConstants.getCurrentVersion().id()/*?}*/);
         this.services = Services.create(discoveryService, this.gameDirectory);
         //?}
 

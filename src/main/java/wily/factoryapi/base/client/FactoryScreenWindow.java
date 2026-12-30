@@ -96,7 +96,7 @@ public abstract class FactoryScreenWindow<T extends AbstractContainerScreen<?>> 
     }
     *///?}
 
-    protected void renderBg(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int i, int j, float f) {
+    protected void renderBg(net.minecraft.client.gui.GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int i, int j, float f*//*?}*/) {
         FactoryGuiMatrixStack.of(graphics.pose()).pushPose();
         FactoryScreenUtil.enableBlend();
         FactoryScreenUtil.enableDepthTest();
@@ -105,7 +105,7 @@ public abstract class FactoryScreenWindow<T extends AbstractContainerScreen<?>> 
         if (backgroundSprite != null) FactoryGuiGraphics.of(graphics).blitSprite(backgroundSprite, getX(), getY(), width, height);
         else drawable.draw(graphics,getX(),getY());
         //? if >=26.1 {
-        IWindowWidget.super.extractRenderState(graphics, i, j, f);
+        IWindowWidget.super.extractRenderState(graphics/*? if <26.4 {*//*, i, j, f*//*?}*/);
         //?} else {
         /*IWindowWidget.super.render(graphics, i, j, f);
         *///?}
@@ -130,10 +130,10 @@ public abstract class FactoryScreenWindow<T extends AbstractContainerScreen<?>> 
     //? if >=26.1 {
 
     @Override
-    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    protected void extractWidgetRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
         if (!isVisible()) return;
-        renderBg(graphics, mouseX, mouseY, a);
-        renderToolTip(graphics, mouseX, mouseY);
+        renderBg(graphics/*? if <26.4 {*//*, mouseX, mouseY, a*//*?}*/);
+        renderToolTip(graphics/*? if <26.4 {*//*, mouseX, mouseY*//*?}*/);
     }
 
     //?} else {
@@ -152,7 +152,7 @@ public abstract class FactoryScreenWindow<T extends AbstractContainerScreen<?>> 
         return 450F;
     }
 
-    public void renderToolTip(net.minecraft.client.gui.GuiGraphicsExtractor graphics, int i, int j) {
+    public void renderToolTip(net.minecraft.client.gui.GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int i, int j*//*?}*/) {
 
     }
 
