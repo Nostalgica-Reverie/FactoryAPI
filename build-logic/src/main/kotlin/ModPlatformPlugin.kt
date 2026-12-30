@@ -328,12 +328,6 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 					replace("renderHotbarAndDecorations", "extractHotbarAndDecorations")
 				}
 				string(eval(current.version, ">=26.1"), "!renaming_26") {
-					replace("net/minecraft/client/gui/contextualbar/ContextualBarRenderer;render(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V", "net/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V")
-				}
-				string(eval(current.version, ">=26.1"), "!renaming_26") {
-					replace("net/minecraft/client/gui/contextualbar/ContextualBarRenderer;renderBackground(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V", "net/minecraft/client/gui/contextualbar/ContextualBarRenderer;extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V")
-				}
-				string(eval(current.version, ">=26.1"), "!renaming_26") {
 					replace("renderContextualInfoBarBackground", "extractContextualInfoBarBackground")
 				}
 				string(eval(current.version, ">=26.1"), "!renaming_26") {
@@ -343,19 +337,10 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 					replace("com.mojang.blaze3d.PrimitiveTopology", "com.mojang.renderpearl.api.pipeline.PrimitiveTopology")
 				}
 				string(eval(current.version, ">=26.3"), "!renaming_26_3") {
-					replace("com.mojang.blaze3d.pipeline.", "com.mojang.renderpearl.api.pipeline.")
-				}
-				string(eval(current.version, ">=26.3"), "!renaming_26_3") {
-					replace("com/mojang/blaze3d/pipeline/", "com/mojang/renderpearl/api/pipeline/")
-				}
-				string(eval(current.version, ">=26.3"), "!renaming_26_3") {
 					replace("com.mojang.blaze3d.buffers.", "com.mojang.renderpearl.api.buffers.")
 				}
 				string(eval(current.version, ">=26.3"), "!renaming_26_3") {
 					replace("com.mojang.blaze3d.systems.RenderPass", "com.mojang.renderpearl.api.commands.RenderPass")
-				}
-				string(eval(current.version, ">=26.3"), "!renaming_26_3") {
-					replace("com.mojang.blaze3d.platform.CompareOp", "com.mojang.renderpearl.api.pipeline.CompareOp")
 				}
 				string(eval(current.version, ">=26.3"), "!renaming_26_3") {
 					replace("com.mojang.blaze3d.platform.CompareOp", "com.mojang.renderpearl.api.pipeline.CompareOp")
@@ -371,12 +356,6 @@ abstract class ModPlatformPlugin @Inject constructor() : Plugin<Project> {
 				}
 				string(eval(current.version, ">=26.3"), "!renaming_26_3") {
 					replace("com.mojang.blaze3d.textures.GpuTextureView", "com.mojang.renderpearl.api.textures.GpuTextureView")
-				}
-				string(eval(current.version, ">=26.4"), "!renaming_26_4") {
-					replace("com.mojang.renderpearl.api.pipeline.RenderPipeline;", "com.mojang.blaze3d.pipeline.RenderPipeline;")
-				}
-				string(eval(current.version, ">=26.4"), "!renaming_26_4") {
-					replace("Lcom/mojang/renderpearl/api/pipeline/RenderPipeline;", "Lcom/mojang/blaze3d/pipeline/RenderPipeline;")
 				}
 				string(eval(current.version, ">=26.4"), "!renaming_26_4") {
 					replace("net.minecraft.client.renderer.RenderPipelines", "net.minecraft.client.renderer.pipeline.RenderPipelines")

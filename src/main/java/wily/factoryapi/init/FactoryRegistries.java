@@ -1,7 +1,5 @@
 package wily.factoryapi.init;
 
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
-import net.minecraft.commands.synchronization.SingletonArgumentInfo;
 //? if >=1.20.5 {
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -20,9 +18,6 @@ import wily.factoryapi.util.FluidInstance;
 import java.util.List;
 
 public class FactoryRegistries {
-    public static final RegisterListing<ArgumentTypeInfo<?,?>> ARGUMENT_TYPE_INFOS = FactoryAPIPlatform.createRegister(FactoryAPI.MOD_ID, BuiltInRegistries.COMMAND_ARGUMENT_TYPE);
-    public static final RegisterListing.Holder<ArgumentTypeInfo<FactoryAPICommand.JsonArgument,?>> JSON_ARGUMENT_TYPE = ARGUMENT_TYPE_INFOS.add("json_argument_type",()-> SingletonArgumentInfo.contextFree(FactoryAPICommand.JsonArgument::json));
-
     //? if >=1.20.5 {
     public static final RegisterListing<DataComponentType<?>> DATA_COMPONENT_TYPES = FactoryAPIPlatform.createRegister(FactoryAPI.MOD_ID, BuiltInRegistries.DATA_COMPONENT_TYPE);
     public static final RegisterListing.Holder<DataComponentType<FluidInstance>> FLUID_INSTANCE_COMPONENT  = DATA_COMPONENT_TYPES.add("fluid_instance",()-> DataComponentType.<FluidInstance>builder().persistent(FluidInstance.CODEC).networkSynchronized(FluidInstance.STREAM_CODEC).build());
@@ -37,7 +32,6 @@ public class FactoryRegistries {
     //?}
 
     public static void init() {
-        ARGUMENT_TYPE_INFOS.register();
         //? if >=1.20.5 {
         DATA_COMPONENT_TYPES.register();
         //?}

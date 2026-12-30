@@ -5,7 +5,6 @@ import com.google.common.cache.CacheLoader;
 import com.google.common.cache.LoadingCache;
 import com.mojang.brigadier.arguments.ArgumentType;
 import io.netty.buffer.Unpooled;
-import net.minecraft.commands.synchronization.ArgumentTypeInfos;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.FriendlyByteBuf;
@@ -21,7 +20,9 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import org.jetbrains.annotations.NotNull;
-import net.minecraft.resources.Identifier;
+//? if <26.4 {
+/*import net.minecraft.commands.synchronization.ArgumentTypeInfo;
+*///?}
 //? if forge {
 /*import net.minecraftforge.api.distmarker.Dist;
 import net.minecraftforge.common.MinecraftForge;
@@ -31,25 +32,19 @@ import net.minecraftforge.energy.IEnergyStorage;
 import net.minecraftforge.fluids.FluidStack;
 import net.minecraftforge.fluids.capability.IFluidHandler;
 import net.minecraftforge.fluids.capability.IFluidHandlerItem;
-import net.minecraftforge.fml.ModList;
 import net.minecraftforge.fml.loading.FMLLoader;
 import net.minecraftforge.fml.loading.FMLPaths;
 import net.minecraftforge.fml.loading.LoadingModList;
 import net.minecraftforge.items.IItemHandler;
-import net.minecraftforge.fml.ModContainer;
-import net.minecraftforge.fml.loading.FMLEnvironment;
-import net.minecraftforge.fml.loading.moddiscovery.ModFileInfo;
-import net.minecraftforge.forgespi.language.IModFileInfo;
-import net.minecraftforge.forgespi.language.IModInfo;
 import net.minecraftforge.network.NetworkDirection;
 import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.RegistryObject;
 //? if <1.21.6 {
-import net.minecraftforge.eventbus.api.IEventBus;
-//?} else {
-/^import net.minecraftforge.eventbus.api.bus.BusGroup;
-^///?}
+/^import net.minecraftforge.eventbus.api.IEventBus;
+^///?} else {
+import net.minecraftforge.eventbus.api.bus.BusGroup;
+//?}
 import net.minecraftforge.fml.ModLoadingContext;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 *///?} elif fabric {
@@ -66,11 +61,10 @@ import net.fabricmc.fabric.api.transfer.v1.storage.base.SingleSlotStorage;
 import net.fabricmc.fabric.api.transfer.v1.transaction.TransactionContext;
 //? if <1.21.11 {
 /*import net.fabricmc.fabric.mixin.command.ArgumentTypesAccessor;
-*///?} else {
-import net.fabricmc.fabric.mixin.command.ArgumentTypeInfosAccessor;
-//?}
+*///?} else if <26.4 {
+/*import net.fabricmc.fabric.mixin.command.ArgumentTypeInfosAccessor;
+*///?}
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.Person;
 import team.reborn.energy.api.EnergyStorage;
 import team.reborn.energy.impl.SimpleItemEnergyStorageImpl;
@@ -79,8 +73,7 @@ import wily.factoryapi.base.fabric.FabricEnergyStoragePlatform;
 import wily.factoryapi.base.fabric.FabricFluidStoragePlatform;
 import wily.factoryapi.base.fabric.FabricItemStoragePlatform;
 //?} elif neoforge {
-/*import net.neoforged.fml.ModList;
-import net.neoforged.neoforge.common.NeoForge;
+/*import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.loading.LoadingModList;
 import net.neoforged.neoforge.capabilities.BlockCapability;
@@ -88,26 +81,20 @@ import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.capabilities.ItemCapability;
 import net.neoforged.neoforge.fluids.FluidStack;
 //? if <1.21.9 {
-import net.neoforged.neoforge.energy.IEnergyStorage;
+/^import net.neoforged.neoforge.energy.IEnergyStorage;
 import net.neoforged.neoforge.fluids.capability.IFluidHandler;
 import net.neoforged.neoforge.fluids.capability.IFluidHandlerItem;
 import net.neoforged.neoforge.items.IItemHandler;
-//?} else {
-/^import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+^///?} else {
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.ResourceHandler;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.access.ItemAccess;
 import net.neoforged.fml.loading.FMLLoader;
-^///?}
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.loading.FMLEnvironment;
-import net.neoforged.fml.loading.moddiscovery.ModFileInfo;
-import net.neoforged.neoforge.network.PacketDistributor;
+//?}
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
-import net.neoforged.neoforgespi.language.IModFileInfo;
-import net.neoforged.neoforgespi.language.IModInfo;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.bus.api.IEventBus;
 *///?}
@@ -123,7 +110,6 @@ import wily.factoryapi.base.neoforge.NeoForgeFluidHandlerPlatform;
 import wily.factoryapi.base.neoforge.NeoForgeItemStoragePlatform;
 *///?}
 import net.minecraft.ChatFormatting;
-import net.minecraft.commands.synchronization.ArgumentTypeInfo;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
@@ -301,20 +287,27 @@ public interface FactoryAPIPlatform {
         return capability == null ? null : entity.getCapability(capability,direction).orElse(null);
     }
     //? if <1.21.6 {
-    static IEventBus getModEventBus() {
+    /^static IEventBus getModEventBus() {
         return FMLJavaModLoadingContext.get().getModEventBus();
     }
     static IEventBus getForgeEventBus() {
         return MinecraftForge.EVENT_BUS;
     }
-    //?} else {
+    ^///?} else <26.4 {
     /^static BusGroup getModEventBus() {
         return FMLJavaModLoadingContext.get().getModBusGroup();
     }
     static BusGroup getForgeEventBus() {
         return BusGroup.DEFAULT;
     }
-    ^///?}
+    ^///?} else {
+    static BusGroup getModEventBus(String modId) {
+        return getModInfo(modId).getBus();
+    }
+    static BusGroup getForgeEventBus() {
+        return BusGroup.DEFAULT;
+    }
+    //?}
     *///?} else if neoforge {
     /*static <T,V extends T> RegisterListing.Holder<V> deferredToRegisterHolder(DeferredHolder<T, V> holder) {
         return new RegisterListing.Holder<>() {
@@ -341,10 +334,10 @@ public interface FactoryAPIPlatform {
 
     //? if forge || neoforge {
     /*//? if forge || <1.21.9 {
-    static IFluidHandler.FluidAction fluidActionOf(boolean simulate) {
+    /^static IFluidHandler.FluidAction fluidActionOf(boolean simulate) {
         return(simulate ? IFluidHandler.FluidAction.SIMULATE : IFluidHandler.FluidAction.EXECUTE);
     }
-    //?}
+    ^///?}
     static FluidInstance fluidStackToInstance(FluidStack stack) {
         return new FluidInstance(stack.getFluid(),stack.getAmount());
     }
@@ -434,14 +427,16 @@ public interface FactoryAPIPlatform {
         return FactoryAPI.isClient();
     }
 
-    static <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>, I extends ArgumentTypeInfo<A, T>> void registerByClassArgumentType(Class<A> infoClass, I argumentTypeInfo) {
+    //? if <26.4 {
+    /*static <A extends ArgumentType<?>, T extends ArgumentTypeInfo.Template<A>, I extends ArgumentTypeInfo<A, T>> void registerByClassArgumentType(Class<A> infoClass, I argumentTypeInfo) {
         //? if fabric {
-        /*? if <1.21.11 {*//*ArgumentTypesAccessor*//*?} else {*/ArgumentTypeInfosAccessor/*?}*/.fabric_getClassMap().put(infoClass,argumentTypeInfo);
+        /^? if <1.21.11 {^//^ArgumentTypesAccessor^//^?} else {^/ArgumentTypeInfosAccessor/^?}^/.fabric_getClassMap().put(infoClass,argumentTypeInfo);
         //?} else if forge || neoforge {
-        /*ArgumentTypeInfos.registerByClass(infoClass,argumentTypeInfo);
-         *///?} else
-        /*throw new AssertionError();*/
+        /^net.minecraft.commands.synchronization.ArgumentTypeInfos.registerByClass(infoClass,argumentTypeInfo);
+         ^///?} else
+        /^throw new AssertionError();^/
     }
+    *///?}
 
     static <T> RegisterListing<T> createRegister(String namespace, Registry<T> registry) {
         //? if fabric {
@@ -511,7 +506,7 @@ public interface FactoryAPIPlatform {
             }
             @Override
             public void register() {
-                REGISTER.register(getModEventBus());
+                REGISTER.register(getModEventBus(/^? if >=26.4 && forge {^//^namespace^//^?}^/));
             }
             @Override
             public <V extends T> Holder<V> add(String name, Function<net.minecraft.resources.Identifier, V> supplier) {
@@ -547,7 +542,7 @@ public interface FactoryAPIPlatform {
         //? if fabric {
         FabricLoader.getInstance().getAllMods().forEach(m-> getModInfo(m.getMetadata().getId()));
         //?} else if forge || (neoforge && <1.21.9) {
-        /*LoadingModList/^? if <26.1 || neoforge {^/.get()/^?}^/.getMods().forEach(m-> getModInfo(m.getModId()));
+        /*LoadingModList/^? if <26.1 || neoforge {^//^.get()^//^?}^/.getMods().forEach(m-> getModInfo(m.getModId()));
         *///?} else if neoforge {
         /*FMLLoader.getCurrent().getLoadingModList().getMods().forEach(m-> getModInfo(m.getModId()));
         *///?}
@@ -556,159 +551,7 @@ public interface FactoryAPIPlatform {
     }
 
     static ModInfo getModInfo(String modId) {
-        return FactoryAPI.isModLoaded(modId) ? MOD_INFOS.computeIfAbsent(modId, s-> {
-            //? if fabric {
-            return new ModInfo() {
-                Optional<ModContainer> opt = FabricLoader.getInstance().getModContainer(modId);
-                @Override
-                public Collection<String> getAuthors() {
-                    return opt.map(c-> c.getMetadata().getAuthors().stream().map(Person::getName).toList()).orElse(Collections.emptyList());
-                }
-
-                @Override
-                public Optional<String> getHomepage() {
-                    return opt.flatMap(c-> c.getMetadata().getContact().get("homepage"));
-                }
-
-                @Override
-                public Optional<String> getIssues() {
-                    return opt.flatMap(c-> c.getMetadata().getContact().get("issues"));
-                }
-
-                @Override
-                public Optional<String> getSources() {
-                    return opt.flatMap(c-> c.getMetadata().getContact().get("sources"));
-                }
-
-                @Override
-                public Collection<String> getCredits() {
-                    return opt.map(c-> c.getMetadata().getContributors().stream().map(Person::getName).toList()).orElse(Collections.emptyList());
-                }
-
-                @Override
-                public Collection<String> getLicense() {
-                    return opt.map(c-> c.getMetadata().getLicense()).orElse(Collections.emptyList());
-                }
-
-                @Override
-                public String getDescription() {
-                    return opt.map(c->c.getMetadata().getDescription()).orElse("");
-                }
-
-                @Override
-                public Optional<String> getLogoFile(int i) {
-                    return opt.flatMap(c->c.getMetadata().getIconPath(i));
-                }
-
-                @Override
-                public Optional<Path> findResource(String s) {
-                    return opt.flatMap(c->c.findPath(s));
-                }
-
-                @Override
-                public String getId() {
-                    return modId;
-                }
-
-                @Override
-                public String getVersion() {
-                    return opt.map(c->c.getMetadata().getVersion().getFriendlyString()).orElse("");
-                }
-
-                @Override
-                public String getName() {
-                    return opt.map(c->c.getMetadata().getName()).orElse("");
-                }
-
-                @Override
-                public boolean isHidden() {
-                    return opt.isPresent() && opt.get().getMetadata().containsCustomValue("fabric-api:module-lifecycle");
-                }
-            };
-            //?} else if forge || neoforge {
-            /*return new ModInfo() {
-                IModFileInfo info = ModList/^? if <26.1 || neoforge {^/.get()/^?}^/.getModFileById(modId);
-                Optional<? extends ModContainer> opt = ModList/^? if <26.1 || neoforge {^/.get()/^?}^/.getModContainerById(modId);
-                @Override
-                public Collection<String> getAuthors() {
-                    return opt.flatMap(c->c.getModInfo().getConfig().getConfigElement("authors").map(s-> Collections.singleton(String.valueOf(s)))).orElse(Collections.emptySet());
-                }
-
-                @Override
-                public Optional<String> getHomepage() {
-                    return opt.flatMap(c->c.getModInfo().getConfig().getConfigElement("displayURL").map(String::valueOf));
-                }
-
-                @Override
-                public Optional<String> getIssues() {
-                    return Optional.ofNullable(info instanceof ModFileInfo i ? i.getIssueURL() : null).map(URL::toString);
-                }
-
-                @Override
-                public Optional<String> getSources() {
-                    return Optional.empty();
-                }
-
-                @Override
-                public Collection<String> getCredits() {
-                    return opt.flatMap(c->c.getModInfo().getConfig().getConfigElement("credits").map(o-> Set.of(String.valueOf(o)))).orElse(Collections.emptySet());
-                }
-
-                @Override
-                public Collection<String> getLicense() {
-                    return Collections.singleton(info.getLicense());
-                }
-
-                @Override
-                public String getDescription() {
-                    return opt.map(c->c.getModInfo().getDescription()).orElse("");
-                }
-
-                @Override
-                public Optional<String> getLogoFile(int i) {
-                    return this.info.getMods().stream().filter(m->m.getModId().equals(modId)).findFirst().flatMap(IModInfo::getLogoFile);
-                }
-
-                @Override
-                public Optional<Path> findResource(String s) {
-                    //? if forge || (neoforge && <1.21.9) {
-                    /^return Optional.of(this.info.getFile().findResource(s)).filter(Files::exists);
-                     ^///?} else if neoforge {
-                    /^return Optional.of(this.info.getFile().getFilePath().resolve(s));
-                    ^///?}
-                }
-
-                //? if neoforge && >=1.21.9 {
-                /^@Override
-                public boolean containsResource(String s) {
-                    return this.info.getFile().getContents().containsFile(s);
-                }
-
-                @Override
-                public InputStream openResource(String s) throws IOException {
-                    return this.info.getFile().getContents().openFile(s);
-                }
-                ^///?}
-
-                @Override
-                public String getId() {
-                    return modId;
-                }
-
-                @Override
-                public String getVersion() {
-                    return opt.map(c->c.getModInfo().getVersion().toString()).orElse("");
-                }
-
-                @Override
-                public String getName() {
-                    return opt.map(c->c.getModInfo().getDisplayName()).orElse("");
-                }
-
-            };
-            *///?} else
-            /*throw new AssertionError();*/
-        }) : null;
+        return FactoryAPI.isModLoaded(modId) ? MOD_INFOS.computeIfAbsent(modId, ModInfo.Instance::new) : null;
     }
 
     static boolean isPackHidden(Pack pack) {

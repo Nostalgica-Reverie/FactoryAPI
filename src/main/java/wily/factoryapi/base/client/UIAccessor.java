@@ -219,7 +219,7 @@ public interface UIAccessor extends UIDefinition, VariableResolver {
     }
 
     default Renderable createModifiableRenderable(String name, Renderable renderable) {
-        return (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> {
+        return (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> {
             int amount = getInteger(name+".amount", 1);
             for (int i1 = 0; i1 < amount; i1++) {
                 if (getElements().get(name+".index") instanceof Bearer<?> b) b.secureCast(Integer.class).set(i1);
@@ -233,7 +233,7 @@ public interface UIAccessor extends UIDefinition, VariableResolver {
                 FactoryGuiMatrixStack.of(guiGraphics.pose()).translate(getDouble(name + ".translateX", 0), getDouble(name + ".translateY", 0), getDouble(name + ".translateZ", 0));
                 FactoryGuiMatrixStack.of(guiGraphics.pose()).scale(getFloat(name + ".scaleX", 1), getFloat(name + ".scaleY", 1), getFloat(name + ".scaleZ", 1));
                 //? if >26.1 {
-                renderable.extractRenderState(guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/);
+                renderable.extractRenderState(guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/);
                 //?} else {
                 /*renderable.render(guiGraphics, i, j, f);
                 *///?}

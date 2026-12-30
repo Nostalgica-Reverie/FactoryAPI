@@ -23,8 +23,8 @@ import net.minecraft.client.resources.model.ModelResourceLocation;
 *///?}
 //? if >=1.21.2 {
 //? if >=26.4 {
-/*import net.minecraft.client.renderer.special.SpecialModelRenderer;
-*///?}
+import net.minecraft.client.renderer.special.SpecialModelRenderer;
+//?}
 import net.minecraft.util.profiling.Profiler;
 //?}
 //? if >=1.21.6 {
@@ -122,8 +122,8 @@ import net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 //? if <1.21.6 {
-import net.minecraftforge.eventbus.api.EventPriority;
-//?}
+/^import net.minecraftforge.eventbus.api.EventPriority;
+^///?}
 import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 import net.minecraftforge.client.ConfigScreenHandler;
 import net.minecraftforge.fml.ModList;
@@ -132,14 +132,16 @@ import net.minecraftforge.fml.ModList;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.ModList;
 //? if <1.20.5 {
-import net.neoforged.neoforge.event.TickEvent;
+/^import net.neoforged.neoforge.event.TickEvent;
 import net.neoforged.neoforge.client.ConfigScreenHandler;
-//?} else {
-/^import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
+^///?} else {
+import net.neoforged.neoforge.client.extensions.common.RegisterClientExtensionsEvent;
 import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
-^///?}
+//?}
 import net.neoforged.neoforge.client.event.*;
-import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+//? if <26.1 {
+/^import net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions;
+^///?}
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 import net.neoforged.neoforge.common.NeoForge;
 *///?}
@@ -160,11 +162,11 @@ import java.util.function.Function;
 import java.util.function.Supplier;
 
 //? if >=26.4 {
-/*import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.core.registries.ClientRegistries;
 import net.minecraft.core.Registry;
 import net.minecraft.resources.ResourceKey;
-*///?}
+//?}
 
 
 public class FactoryAPIClient {
@@ -266,16 +268,15 @@ public class FactoryAPIClient {
     *///?}
 
     public static void init() {
+        ModInfo info = FactoryAPIPlatform.getModInfo(FactoryAPI.MOD_ID);
         registerConfigScreen(FactoryAPIPlatform.getModInfo(FactoryAPI.MOD_ID), FactoryConfigScreen::createFactoryAPIConfigScreen);
 
         FactoryEvent.registerReloadListener(PackType.CLIENT_RESOURCES, uiDefinitionManager = new UIDefinitionManager());
-        setup(m->{
-            FactoryOptions.CLIENT_STORAGE.load();
-        });
-        preTick(m-> SECURE_EXECUTOR.executeAll());
+        setup(info, m -> FactoryOptions.CLIENT_STORAGE.load());
+        preTick(m -> SECURE_EXECUTOR.executeAll());
         FactoryGuiElement.HOTBAR.post().register(graphics -> UIAccessor.of(FactoryScreenUtil.getGuiOrHud(Minecraft.getInstance())).getChildrenRenderables().forEach(r -> {
             //? if >=26.1 {
-            r.extractRenderState(graphics/*? if <26.4 {*/, 0, 0, getPartialTick()/*?}*/);
+            r.extractRenderState(graphics/*? if <26.4 {*//*, 0, 0, getPartialTick()*//*?}*/);
             //?} else {
             /*r.render(graphics, 0, 0, getPartialTick());
             *///?}
@@ -311,14 +312,14 @@ public class FactoryAPIClient {
         /*FactoryAPIPlatform.getModEventBus().addListener(RegisterClientExtensionsEvent.class,r->IFactoryItemClientExtension.map.forEach((i,c)->r.registerItem(new IClientItemExtensions() {
             @Override
             //? if <1.21.2 {
-            public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
+            /^public HumanoidModel<?> getHumanoidArmorModel(LivingEntity livingEntity, ItemStack itemStack, EquipmentSlot equipmentSlot, HumanoidModel<?> original) {
                 return c.getHumanoidArmorModel(livingEntity, itemStack, equipmentSlot, original);
             }
-            //?} else {
-            /^public Model getHumanoidArmorModel(ItemStack itemStack, /^¹? if <1.21.4 {¹^/ EquipmentModel.LayerType/^¹?} else {¹^//^¹EquipmentClientInfo.LayerType¹^//^¹?}¹^/ layerType, Model original) {
+            ^///?} else {
+            public Model getHumanoidArmorModel(ItemStack itemStack, /^? if <1.21.4 {^/ /^EquipmentModel.LayerType^//^?} else {^/EquipmentClientInfo.LayerType/^?}^/ layerType, Model original) {
                 return c.getHumanoidArmorModel(itemStack, layerType, original);
             }
-            ^///?}
+            //?}
         }, i)));
         *///?}
         //? if >=1.21.4 {
@@ -326,10 +327,10 @@ public class FactoryAPIClient {
             IFactoryBlockEntityWLRenderer renderer = iFactoryItemClientExtension.getCustomRenderer();
             if (renderer == null) return;
             //? if <26.4 {
-            SpecialModelRenderersAccessor.getIdMapper().put(BuiltInRegistries.ITEM.getKey(item), renderer.createUnbakedCodec());
-            //?} else {
-            /*Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, BuiltInRegistries.ITEM.getKey(item), (MapCodec<? extends SpecialModelRenderer.Unbaked<?>>) (Object) renderer.createUnbakedCodec());
-            *///?}
+            /*SpecialModelRenderersAccessor.getIdMapper().put(BuiltInRegistries.ITEM.getKey(item), renderer.createUnbakedCodec());
+            *///?} else {
+            Registry.register(BuiltInClientRegistries.SPECIAL_MODEL_RENDERER_TYPE, BuiltInRegistries.ITEM.getKey(item), (MapCodec<? extends SpecialModelRenderer.Unbaked<?>>) (Object) renderer.createUnbakedCodec());
+            //?}
         }));
         //?}
     }
@@ -361,16 +362,22 @@ public class FactoryAPIClient {
         executor.execute(()-> FactoryScreenUtil.setScreen(MenuScreensAccessor.getConstructor(menuType).create(menu, player.getInventory(), payload.component())));
     }
 
-    public static void setup(Consumer<Minecraft> listener) {
+    public static void setup(/*? if >=26.4 && forge {*//*ModInfo modInfo, *//*?}*/Consumer<Minecraft> listener) {
         //? if fabric {
         ClientLifecycleEvents.CLIENT_STARTED.register(listener::accept);
         //?} elif (forge && <1.21.6) || neoforge {
         /*FactoryAPIPlatform.getModEventBus().addListener(EventPriority.NORMAL, false, FMLClientSetupEvent.class, e-> listener.accept(Minecraft.getInstance()));
         *///?} else if forge {
-        /*FMLClientSetupEvent.getBus(FactoryAPIPlatform.getModEventBus()).addListener(e-> listener.accept(Minecraft.getInstance()));
+        /*FMLClientSetupEvent.getBus(/^? if >=26.4 && forge {^//^modInfo.getBus()^//^?} else {^/FactoryAPIPlatform.getModEventBus()/^?}^/).addListener(e-> listener.accept(Minecraft.getInstance()));
         *///?} else
         /*throw new AssertionError();*/
     }
+
+    //? if <26.4 || !forge {
+    public static void setup(ModInfo modInfo, Consumer<Minecraft> listener) {
+        setup(listener);
+    }
+    //?}
 
     public static void preTick(Consumer<Minecraft> listener) {
         //? if fabric {
@@ -382,8 +389,8 @@ public class FactoryAPIClient {
         *///?} elif forge {
         /*TickEvent.ClientTickEvent.Pre.BUS.addListener(p-> listener.accept(Minecraft.getInstance()));
         *///?} elif neoforge {
-        /*NeoForge.EVENT_BUS.addListener(/^? if <1.20.5 {^/ TickEvent.ClientTickEvent.class/^?} else {^//^ClientTickEvent.Pre.class^//^?}^/, e-> {
-            /^? if <1.20.5 {^/if (e.phase == TickEvent.Phase.START)/^?}^/ listener.accept(Minecraft.getInstance());
+        /*NeoForge.EVENT_BUS.addListener(/^? if <1.20.5 {^/ /^TickEvent.ClientTickEvent.class^//^?} else {^/ClientTickEvent.Pre.class/^?}^/, e-> {
+            /^? if <1.20.5 {^//^if (e.phase == TickEvent.Phase.START)^//^?}^/ listener.accept(Minecraft.getInstance());
         });
          *///?} else
         /*throw new AssertionError();*/
@@ -399,8 +406,8 @@ public class FactoryAPIClient {
         *///?} elif forge {
         /*TickEvent.ClientTickEvent.Post.BUS.addListener(p-> listener.accept(Minecraft.getInstance()));
         *///?} elif neoforge {
-        /*NeoForge.EVENT_BUS.addListener(/^? if <1.20.5 {^/ TickEvent.ClientTickEvent.class/^?} else {^//^ClientTickEvent.Post.class^//^?}^/, e-> {
-            /^? if <1.20.5 {^/if (e.phase == TickEvent.Phase.END)/^?}^/ listener.accept(Minecraft.getInstance());
+        /*NeoForge.EVENT_BUS.addListener(/^? if <1.20.5 {^/ /^TickEvent.ClientTickEvent.class^//^?} else {^/ClientTickEvent.Post.class/^?}^/, e-> {
+            /^? if <1.20.5 {^//^if (e.phase == TickEvent.Phase.END)^//^?}^/ listener.accept(Minecraft.getInstance());
         });
          *///?} else
         /*throw new AssertionError();*/
@@ -478,7 +485,7 @@ public class FactoryAPIClient {
         //? if fabric {
         return FactoryAPI.isModLoaded("modmenu") ? FactoryAPIModMenuCompat.getConfigScreen(mod.getId(),screen) : null;
         //?} else if forge || (neoforge && <1.20.5) {
-        /*return ModList/^? if <26.1 || neoforge {^/.get()/^?}^/.getModContainerById(mod.getId()).flatMap(c-> ConfigScreenHandler.getScreenFactoryFor(c.getModInfo())).map(s-> s.apply(Minecraft.getInstance(), screen)).orElse(null);
+        /*return ModList/^? if <26.1 || neoforge {^//^.get()^//^?}^/.getModContainerById(mod.getId()).flatMap(c-> ConfigScreenHandler.getScreenFactoryFor(c.getModInfo())).map(s-> s.apply(Minecraft.getInstance(), screen)).orElse(null);
         *///?} else if neoforge {
         /*return ModList.get().getModContainerById(mod.getId()).flatMap(m-> IConfigScreenFactory.getForMod(m.getModInfo()).map(s -> s.createScreen(m, screen))).orElse(null);
          *///?} else
@@ -494,7 +501,7 @@ public class FactoryAPIClient {
         //? if fabric {
         if (FactoryAPI.isModLoaded("modmenu")) setup(m-> FactoryAPIModMenuCompat.registerConfigScreen(mod.getId(), configScreenFactory));
          //?} else if forge || (neoforge && <1.20.5) {
-        /*ModList/^? if <26.1 || neoforge {^/.get()/^?}^/.getModContainerById(mod.getId()).ifPresent(c->c.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, ()-> new ConfigScreenHandler.ConfigScreenFactory((m,s)->configScreenFactory.apply(s))));
+        /*ModList/^? if <26.1 || neoforge {^//^.get()^//^?}^/.getModContainerById(mod.getId()).ifPresent(c->c.registerExtensionPoint(ConfigScreenHandler.ConfigScreenFactory.class, ()-> new ConfigScreenHandler.ConfigScreenFactory((m,s)->configScreenFactory.apply(s))));
         *///?} else if neoforge {
         /*ModList.get().getModContainerById(mod.getId()).ifPresent(c->c.registerExtensionPoint(IConfigScreenFactory.class, (m,s)-> configScreenFactory.apply(s)));
          *///?}
@@ -506,22 +513,22 @@ public class FactoryAPIClient {
 
     public static void registerMenuScreen(Consumer<MenuScreenRegister> registry) {
         //? if <26.4 {
-        //? if fabric {
+        /*//? if fabric {
         registry.accept(MenuScreens::register);
         //?} elif forge || (<1.20.4 && neoforge) {
-        /*setup(m-> registry.accept(MenuScreens::register));
-        *///?} elif neoforge {
-        /*FactoryAPIPlatform.getModEventBus().addListener(RegisterMenuScreensEvent.class, e->registry.accept(e::register));
-        *///?} else
+        /^setup(m-> registry.accept(MenuScreens::register));
+        ^///?} elif neoforge {
+        /^FactoryAPIPlatform.getModEventBus().addListener(RegisterMenuScreensEvent.class, e->registry.accept(e::register));
+        ^///?} else
         //throw new AssertionError();
-        //?} else {
-        /*registry.accept(new MenuScreenRegister() {
+        *///?} else {
+        registry.accept(new MenuScreenRegister() {
             @Override
             public <H extends AbstractContainerMenu, S extends Screen & MenuAccess<H>> void register(MenuType<? extends H> type, MenuScreens.ScreenConstructor<H, S> factory) {
                 Registry.register(BuiltInClientRegistries.MENU_SCREEN, ResourceKey.create(ClientRegistries.MENU_SCREEN, Objects.requireNonNull(BuiltInRegistries.MENU.getKey(type), () -> "Unregistered menu type: " + type)), factory);
             }
         });
-        *///?}
+        //?}
     }
 
     public static void registerBlockColor(Consumer<BiConsumer</*? if >=26.1 {*/List<BlockTintSource>/*?} else {*//*BlockColor*//*?}*/, Block>> registry) {
@@ -530,7 +537,7 @@ public class FactoryAPIClient {
         //?} else if fabric {
         /*registry.accept(ColorProviderRegistry.BLOCK::register);
         *///?} elif (forge && <1.21.6) || neoforge {
-        /*FactoryAPIPlatform.getModEventBus().addListener(EventPriority.NORMAL, false, RegisterColorHandlersEvent./^? if >=26.1 {^//^BlockTintSources^//^?} else {^/Block/^?}^/.class, e->registry.accept(e::register));
+        /*FactoryAPIPlatform.getModEventBus().addListener(EventPriority.NORMAL, false, RegisterColorHandlersEvent./^? if >=26.1 {^/BlockTintSources/^?} else {^//^Block^//^?}^/.class, e->registry.accept(e::register));
         *///?} elif forge && <1.21.9 {
         /*RegisterColorHandlersEvent.Block.getBus(FactoryAPIPlatform.getModEventBus()).addListener(e-> registry.accept(e::register));
         *///?} elif forge {
@@ -588,19 +595,19 @@ public class FactoryAPIClient {
 
     public static <T extends Entity> void registerEntityRenderer(Supplier<? extends EntityType<? extends T>> type, EntityRendererProvider<T> provider) {
         //? if <26.4 {
-        //? if fabric {
+        /*//? if fabric {
         EntityRendererRegistry.register(type.get(), provider);
         //?} else if (forge && <1.21.6) || neoforge {
-        /*FactoryAPIPlatform.getModEventBus().addListener(EventPriority.NORMAL, false, EntityRenderersEvent.RegisterRenderers.class, e-> e.registerEntityRenderer(type.get(),provider));
-        *///?} elif forge && <1.21.9 {
-        /*EntityRenderersEvent.RegisterRenderers.getBus(FactoryAPIPlatform.getModEventBus()).addListener(e-> e.registerEntityRenderer(type.get(),provider));
-        *///?} elif forge {
-        /*EntityRenderersEvent.RegisterRenderers.BUS.addListener(e-> e.registerEntityRenderer(type.get(),provider));
-        *///?} else
-        /*throw new AssertionError();*/
-        //?} else {
-        /*Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type.get())), provider);
-        *///?}
+        /^FactoryAPIPlatform.getModEventBus().addListener(EventPriority.NORMAL, false, EntityRenderersEvent.RegisterRenderers.class, e-> e.registerEntityRenderer(type.get(),provider));
+        ^///?} elif forge && <1.21.9 {
+        /^EntityRenderersEvent.RegisterRenderers.getBus(FactoryAPIPlatform.getModEventBus()).addListener(e-> e.registerEntityRenderer(type.get(),provider));
+        ^///?} elif forge {
+        /^EntityRenderersEvent.RegisterRenderers.BUS.addListener(e-> e.registerEntityRenderer(type.get(),provider));
+        ^///?} else
+        /^throw new AssertionError();^/
+        *///?} else {
+        Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type.get())), provider);
+        //?}
     }
 
     public static void registerLayerDefinition(ModelLayerLocation location, Supplier<LayerDefinition> definition) {
@@ -645,7 +652,7 @@ public class FactoryAPIClient {
          //?} else if (forge && <1.21.6) || neoforge {
         /*FactoryAPIPlatform.getModEventBus().addListener(EventPriority.NORMAL, false, EntityRenderersEvent.AddLayers.class, e-> registry.accept(new FactoryRenderLayerRegistry() {
             @Override
-            public EntityRenderer<?/^? if >=1.21.2 {^//^, ? ^//^?}^/> getEntityRenderer(EntityType<? extends LivingEntity> entityType) {
+            public EntityRenderer<?/^? if >=1.21.2 {^/, ? /^?}^/> getEntityRenderer(EntityType<? extends LivingEntity> entityType) {
                 return e./^? if >=1.20.2 && forge {^//^getEntityRenderer^//^?} else {^/getRenderer/^?}^/(entityType);
             }
 
@@ -655,7 +662,7 @@ public class FactoryAPIClient {
             }
 
             @Override
-            public <T extends  /^? if >=1.21.2 {^/ /^LivingEntityRenderState, S extends ^//^?}^/LivingEntity,M extends EntityModel<T>> void register(LivingEntityRenderer</^? if >=1.21.2 {^/ /^S, ^//^?}^/T, M> renderer, RenderLayer<T, M> renderLayer) {
+            public <T extends  /^? if >=1.21.2 {^/ LivingEntityRenderState, S extends /^?}^/LivingEntity,M extends EntityModel<T>> void register(LivingEntityRenderer</^? if >=1.21.2 {^/ S, /^?}^/T, M> renderer, RenderLayer<T, M> renderLayer) {
                 renderer.addLayer(renderLayer);
             }
         }));

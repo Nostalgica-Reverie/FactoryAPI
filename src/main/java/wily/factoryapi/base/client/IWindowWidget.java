@@ -58,9 +58,9 @@ public interface IWindowWidget extends GuiEventListener, Renderable {
     *///?}
 
     //? if >=26.1 {
-    default void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, int i, int j, float f/*?}*/) {
+    default void extractRenderState(net.minecraft.client.gui.GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, int i, int j, float f*//*?}*/) {
         for (Renderable nestedRenderable : getNestedRenderables()) {
-            nestedRenderable.extractRenderState(guiGraphics/*? if <26.4 {*/,i,j,f/*?}*/);
+            nestedRenderable.extractRenderState(guiGraphics/*? if <26.4 {*//*,i,j,f*//*?}*/);
         }
     }
     //?} else {

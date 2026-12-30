@@ -199,7 +199,7 @@ public abstract class MinecraftMixin implements MinecraftAccessor {
                 : new YggdrasilAuthenticationService(this.proxy);
         *///?} else {
         SessionService session = Minecraft.getInstance().services().sessionService();
-        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(this.proxy, !this.offlineDeveloperMode/*? if >=26.4 {*//*, SharedConstants.getCurrentVersion().id()*//*?}*/);
+        MinecraftServicesDiscoveryService discoveryService = MinecraftServicesDiscoveryService.create(this.proxy, !this.offlineDeveloperMode/*? if >=26.4 {*/, SharedConstants.getCurrentVersion().id()/*?}*/);
         this.services = Services.create(discoveryService, this.gameDirectory);
         //?}
 

@@ -12,8 +12,8 @@ import net.minecraft.world.level.block.LiquidBlockContainer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 //? if >=26.4 {
-/*import net.minecraft.world.level.material.EmptyFluid;
-*///?}
+import net.minecraft.world.level.material.EmptyFluid;
+//?}
 import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
@@ -40,13 +40,13 @@ public interface SimpleFluidLoggedBlock extends BucketPickup, LiquidBlockContain
     default boolean canPlaceLiquid(BlockGetter blockGetter, BlockPos blockPos, BlockState blockState, Fluid fluid) {
         List<Fluid> fluids = getBlockLoggableFluids();
         //~ if >=26.4 '.isSame(Fluids.EMPTY)' -> ' instanceof EmptyFluid'
-        return BLOCK_LOGGABLE_FLUIDS_SUPPLIER.get(blockState.getValue(FLUIDLOGGED())).get().isSame(Fluids.EMPTY) && fluids.contains(fluid);
+        return BLOCK_LOGGABLE_FLUIDS_SUPPLIER.get(blockState.getValue(FLUIDLOGGED())).get() instanceof EmptyFluid && fluids.contains(fluid);
     }
 
     default boolean placeLiquid(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState, FluidState fluidState) {
         List<Fluid> fluids = getBlockLoggableFluids();
         //~ if >=26.4 '.isSame(Fluids.EMPTY)' -> ' instanceof EmptyFluid'
-        if (BLOCK_LOGGABLE_FLUIDS_SUPPLIER.get(blockState.getValue(FLUIDLOGGED())).get().isSame(Fluids.EMPTY) && fluids.contains(fluidState.getType())) {
+        if (BLOCK_LOGGABLE_FLUIDS_SUPPLIER.get(blockState.getValue(FLUIDLOGGED())).get() instanceof EmptyFluid && fluids.contains(fluidState.getType())) {
             if (!levelAccessor.isClientSide()) {
                 levelAccessor.setBlock(blockPos, blockState.setValue(FLUIDLOGGED(), fluids.indexOf(fluidState.getType())), 3);
                 levelAccessor.scheduleTick(blockPos, fluidState.getType(), fluidState.getType().getTickDelay(levelAccessor));
@@ -59,7 +59,7 @@ public interface SimpleFluidLoggedBlock extends BucketPickup, LiquidBlockContain
     }
     default FluidState getSimpleFluidState(BlockState state) {
         FluidState f = BLOCK_LOGGABLE_FLUIDS_SUPPLIER.get( state.getValue(FLUIDLOGGED())).get().defaultFluidState();
-        return f.getType() instanceof FlowingFluid g ? g.getSource(/*? if <26.4 {*/false/*?}*/) : f;
+        return f.getType() instanceof FlowingFluid g ? g.getSource(/*? if <26.4 {*//*false*//*?}*/) : f;
     }
 
     default BlockState getStateForPlacement(BlockState state,BlockPlaceContext ctx) {
@@ -73,7 +73,7 @@ public interface SimpleFluidLoggedBlock extends BucketPickup, LiquidBlockContain
             if (!blockState.canSurvive(levelAccessor, blockPos)) {
                 levelAccessor.destroyBlock(blockPos, true);
             }
-            return new ItemStack(/*? if >=26.4 {*//*levelAccessor.registryAccess().getOrThrow(*//*?}*/f.getBucket()/*? if >=26.4 {*//*).value()*//*?}*/);
+            return new ItemStack(/*? if >=26.4 {*/levelAccessor.registryAccess().getOrThrow(/*?}*/f.getBucket()/*? if >=26.4 {*/).value()/*?}*/);
         } else {
             return ItemStack.EMPTY;
         }

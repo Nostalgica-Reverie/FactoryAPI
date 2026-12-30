@@ -9,9 +9,6 @@ import net.minecraft.client.Minecraft;
 //? if >=1.21.9 {
 import net.minecraft.data.AtlasIds;
 //?}
-//? if >=1.21.6 {
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
-//?}
 
 import net.minecraft.client.renderer.GameRenderer;
 //? if <26.2 {

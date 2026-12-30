@@ -6,17 +6,21 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.renderpearl.api.textures.GpuSampler;
 //?}
 import com.mojang.renderpearl.api.textures.GpuTextureView;
-import com.mojang.renderpearl.api.pipeline.RenderPipeline;
 //? if >=26.4 {
-/*import net.minecraft.client.gui.GuiPipeline;
-*///?}
+import net.minecraft.client.gui.GuiPipeline;
+//?}
+//? if 26.3 {
+/*import com.mojang.renderpearl.api.pipeline.RenderPipeline;
+ *///?} else if <26.4 {
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+//?}
 import net.minecraft.client.gui.render.TextureSetup;
 //? if >=26.1 {
 import net.minecraft.client.renderer.state.gui.GuiRenderState;
 //?} else {
 /*import net.minecraft.client.gui.render.state.GuiRenderState;
 *///?}
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.renderer.pipeline.RenderPipelines;
 //?}
 //? if >=1.21.6 && <1.21.9 {
 /*import wily.factoryapi.base.client.TiledBlitRenderState;
@@ -32,10 +36,10 @@ import net.minecraft.client.gui.navigation.ScreenRectangle;
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
 //? if <26.4 {
-import net.minecraft.client.renderer.texture.AbstractTexture;
-//?} else {
-/*import net.minecraft.client.renderer.texture.TextureHandle;
-*///?}
+/*import net.minecraft.client.renderer.texture.AbstractTexture;
+*///?} else {
+import net.minecraft.client.renderer.texture.TextureHandle;
+//?}
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -52,7 +56,7 @@ import wily.factoryapi.base.client.FactoryGuiGraphics;
 import wily.factoryapi.base.client.FactoryGuiMatrixStack;
 import wily.factoryapi.util.ColorUtil;
 import wily.factoryapi.util.FactoryScreenUtil;
-//? if <=1.20.1 {
+//? if <=1.20.1 && <26.2 {
 /*import wily.factoryapi.base.client.GuiSpriteScaling;
 *///?}
 import java.util.function.Function;
@@ -69,10 +73,10 @@ public abstract class GuiGraphicsMixin implements FactoryGuiGraphics.Accessor {
     *///?} else {
     @Unique
     //? if <26.4 {
-    private RenderPipeline renderingOverride = RenderPipelines.GUI_TEXTURED;
-    //?} else {
-    /*private GuiPipeline renderingOverride = GuiPipeline.TEXTURED;
-    *///?}
+    /*private RenderPipeline renderingOverride = RenderPipelines.GUI_TEXTURED;
+    *///?} else {
+    private GuiPipeline renderingOverride = GuiPipeline.TEXTURED;
+    //?}
     //?}
     //?}
     //? if <1.21.6 {
@@ -88,7 +92,7 @@ public abstract class GuiGraphicsMixin implements FactoryGuiGraphics.Accessor {
 
     //? if >=1.21.6 {
     //? if >=26.1 {
-    @Shadow protected abstract void innerBlit(/*? if <26.4 {*/RenderPipeline/*?} else {*//*GuiPipeline*//*?}*/ pipeline, GpuTextureView textureView, GpuSampler sampler, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color);
+    @Shadow protected abstract void innerBlit(/*? if <26.4 {*//*RenderPipeline*//*?} else {*/GuiPipeline/*?}*/ pipeline, GpuTextureView textureView, GpuSampler sampler, int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color);
     //?} else {
     /*@Shadow protected abstract void submitBlit(RenderPipeline pipeline, GpuTextureView textureView, /^?if >=1.21.11 {^/GpuSampler sampler, /^?}^/ int x0, int y0, int x1, int y1, float u0, float u1, float v0, float v1, int color);
     *///?}
@@ -317,13 +321,13 @@ public abstract class GuiGraphicsMixin implements FactoryGuiGraphics.Accessor {
             getBufferSource().endBatch(renderType);
         }
         *///?} else {
-        private void innerBlit(/*? if <26.4 {*/RenderPipeline/*?} else {*//*GuiPipeline*//*?}*/ pipeline, net.minecraft.resources.Identifier resourceLocation, int i, int j, int k, int l, int z, float f, float g, float h, float m, int n) {
+        private void innerBlit(/*? if <26.4 {*//*RenderPipeline*//*?} else {*/GuiPipeline/*?}*/ pipeline, net.minecraft.resources.Identifier resourceLocation, int i, int j, int k, int l, int z, float f, float g, float h, float m, int n) {
             //~ if >=26.4 'AbstractTexture' -> 'TextureHandle'
-            AbstractTexture texture = minecraft.getTextureManager().getTexture(resourceLocation);
+            TextureHandle texture = minecraft.getTextureManager().getTexture(resourceLocation);
             //~ if >=26.4 'getTextureView' -> 'textureView'
-            GpuTextureView gpuTextureView = texture.getTextureView();
+            GpuTextureView gpuTextureView = texture.textureView();
             //? if >=26.1 {
-            GuiGraphicsMixin.this.innerBlit(pipeline, gpuTextureView, texture./*? if >=26.4 {*//*sampler*//*?} else {*/getSampler/*?}*/(), i, k, j, l, f, g, h, m, n);
+            GuiGraphicsMixin.this.innerBlit(pipeline, gpuTextureView, texture./*? if >=26.4 {*/sampler/*?} else {*//*getSampler*//*?}*/(), i, k, j, l, f, g, h, m, n);
             //?} else {
             /*submitBlit(pipeline, gpuTextureView, /^?if >=1.21.11 {^/texture.getSampler(),/^?}^/ i, k, j, l, f, g, h, m, n);
             *///?}
@@ -399,19 +403,19 @@ public abstract class GuiGraphicsMixin implements FactoryGuiGraphics.Accessor {
         return blitColor;
     }
     *///?} else {
-    @ModifyArg(method = "blitSprite(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/resources/Identifier;IIIIIIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/resources/Identifier;IIIIIIIII)V"), index = 10)
+    @ModifyArg(method = "blitSprite(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/resources/Identifier;IIIIIIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/resources/Identifier;IIIIIIIII)V"), index = 10)
     public int blitBlitCustom(int par3){
         return blitColor;
     }
-    @ModifyArg(method = "blitSprite(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/resources/Identifier;IIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/resources/Identifier;IIIII)V"), index = 6)
+    @ModifyArg(method = "blitSprite(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/resources/Identifier;IIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/resources/Identifier;IIIII)V"), index = 6)
     public int blitSprite(int par3){
         return blitColor;
     }
-    @ModifyArg(method = "blitSprite(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIII)V"), index = 6)
+    @ModifyArg(method = "blitSprite(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blitSprite(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;IIIII)V"), index = 6)
     public int blitSpriteAtlas(int par3){
         return blitColor;
     }
-    @ModifyArg(method = "blit(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/resources/Identifier;IIFFIIIIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(L"+/*? if <26.4 {*/"com/mojang/renderpearl/api/pipeline/RenderPipeline"/*?} else {*//*"net/minecraft/client/gui/GuiPipeline"*//*?}*/+";Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V"), index = 12)
+    @ModifyArg(method = "blit(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/resources/Identifier;IIFFIIIIII)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphicsExtractor;blit(L"+/*? if <26.4 {*//*"com/mojang/blaze3d/pipeline/RenderPipeline"*//*?} else {*/"net/minecraft/client/gui/GuiPipeline"/*?}*/+";Lnet/minecraft/resources/Identifier;IIFFIIIIIII)V"), index = 12)
     public int blit(int par3){
         return blitColor;
     }

@@ -35,8 +35,8 @@ import net.neoforged.fml.loading.FMLPaths;
 import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.capabilities.RegisterCapabilitiesEvent;
 //? if >=1.21.9 {
-/^import net.neoforged.fml.loading.FMLLoader;
-^///?}
+import net.neoforged.fml.loading.FMLLoader;
+//?}
 *///?}
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -137,6 +137,7 @@ public class FactoryAPI {
     }
 
     public static void init() {
+        ModInfo info = FactoryAPIPlatform.getModInfo(MOD_ID);
         LOGGER.info("Initializing FactoryAPI!");
         FactoryConfig.registerCommonStorage(modIdentifier("common"), FactoryCommonOptions.COMMON_STORAGE);
         FactoryEvent.registerPayload(r->{
@@ -154,10 +155,7 @@ public class FactoryAPI {
         FactoryEvent.registerCommands(((commandSourceStackCommandDispatcher, commandBuildContext, commandSelection) -> FactoryAPICommand.register(commandSourceStackCommandDispatcher,commandBuildContext)));
         FactoryRegistries.init();
         FactoryIngredient.init();
-        FactoryEvent.setup(()->{
-            FactoryAPIPlatform.registerByClassArgumentType(FactoryAPICommand.JsonArgument.class, FactoryRegistries.JSON_ARGUMENT_TYPE.get());
-            FactoryCommonOptions.COMMON_STORAGE.load();
-        });
+        FactoryEvent.setup(info, FactoryCommonOptions.COMMON_STORAGE::load);
         FactoryEvent.PlayerEvent.JOIN_EVENT.register(HelloPayload::sendInitialPayloads);
         //? if >=1.21.2 {
         Consumer<MinecraftServer> updateRecipes = server -> CommonRecipeManager.updateRecipes(server.getRecipeManager());
@@ -231,7 +229,7 @@ public class FactoryAPI {
         //? if fabric {
         return isModLoaded(modId);
         //?} else if forge || (neoforge && <1.21.9) {
-        /*return LoadingModList/^? if <26.1 || neoforge {^/.get()/^?}^/.getModFileById(modId) != null;
+        /*return LoadingModList/^? if <26.1 || neoforge {^//^.get()^//^?}^/.getModFileById(modId) != null;
         *///?} else if neoforge {
         /*return FMLLoader.getCurrent().getLoadingModList().getModFileById(modId) != null;
         *///?} else
@@ -242,7 +240,7 @@ public class FactoryAPI {
         //? if fabric {
         return FabricLoader.getInstance().isModLoaded(modId);
         //?} else if forge || neoforge {
-        /*return ModList/^? if <26.1 || neoforge {^/.get()/^?}^/.isLoaded(modId);
+        /*return ModList/^? if <26.1 || neoforge {^//^.get()^//^?}^/.isLoaded(modId);
          *///?} else
         /*throw new AssertionError();*/
     }

@@ -9,19 +9,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.Renderable;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.gui.components.spectator.SpectatorGui;
-//? if >=1.21.6 {
-//? if <26.2 {
-/*import net.minecraft.client.gui.contextualbar.ContextualBarRenderer;
-import net.minecraft.client.gui.contextualbar.ExperienceBarRenderer;
-import net.minecraft.client.gui.contextualbar.JumpableVehicleBarRenderer;
-import net.minecraft.client.gui.contextualbar.LocatorBarRenderer;
-*///?} else {
-import net.minecraft.client.gui.contextualbar.ContextualBar;
-import net.minecraft.client.gui.contextualbar.ExperienceBar;
-import net.minecraft.client.gui.contextualbar.JumpableVehicleBar;
-import net.minecraft.client.gui.contextualbar.LocatorBar;
+//? if >=26.2 {
 import net.minecraft.client.gui.Hud;
-//?}
 //?}
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.CommonComponents;
@@ -139,31 +128,31 @@ public abstract class GuiMixin implements UIAccessor, GuiAccessor {
     }
 
     @Inject(method = "extractCrosshair", at = @At("HEAD"), cancellable = true)
-    public void extractCrosshair(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void extractCrosshair(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.CROSSHAIR.prepareMixin(guiGraphics, this, ci);
     }
     @Inject(method = "extractCrosshair", at = @At("RETURN"))
-    public void extractCrosshairReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void extractCrosshairReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.CROSSHAIR.finalizeMixin(guiGraphics, this);
     }
 
     @Inject(method = "extractEffects", at = @At("HEAD"), cancellable = true)
-    public void extractEffects(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void extractEffects(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.EFFECTS.prepareMixin(guiGraphics, this, ci);
     }
 
     @Inject(method = "extractEffects", at = @At("RETURN"))
-    public void extractEffectsReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void extractEffectsReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.EFFECTS.finalizeMixin(guiGraphics, this);
     }
 
     @Inject(method = "extractItemHotbar", at = @At("HEAD"), cancellable = true)
-    public void extractItemHotbar(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void extractItemHotbar(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.HOTBAR.prepareMixin(guiGraphics, this, ci);
     }
 
     @Inject(method = "extractItemHotbar", at = @At("RETURN"))
-    public void extractItemHotbarReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void extractItemHotbarReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.HOTBAR.finalizeMixin(guiGraphics, this);
     }
 
@@ -267,11 +256,11 @@ public abstract class GuiMixin implements UIAccessor, GuiAccessor {
 
     //? if >=26.1 {
     @Inject(method = "extractOverlayMessage", at = @At(value = "HEAD"), cancellable = true)
-    public void renderOverlayMessage(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void renderOverlayMessage(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.OVERLAY_MESSAGE.prepareMixin(guiGraphics, this, ci);
     }
     @Inject(method = "extractOverlayMessage", at = @At(value = "RETURN"))
-    public void renderOverlayMessageReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, CallbackInfo ci) {
+    public void renderOverlayMessageReturn(GuiGraphicsExtractor guiGraphics/*? if <26.4 {*//*, DeltaTracker deltaTracker*//*?}*/, CallbackInfo ci) {
         FactoryGuiElement.OVERLAY_MESSAGE.finalizeMixin(guiGraphics, this);
     }
     //?} else if >=1.20.5 {
@@ -322,57 +311,7 @@ public abstract class GuiMixin implements UIAccessor, GuiAccessor {
     }
     *///?}
 
-    //? if >=1.21.6 {
-    //? if !neoforge {
-    @WrapOperation(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/" + /*? if <26.2 {*//*"ContextualBarRenderer"*//*?} else {*/"ContextualBar"/*?}*/ + ";extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;" + /*? if <26.4 {*/"Lnet/minecraft/client/DeltaTracker;" + /*?}*/")V"))
-    public void renderExperienceBar(/*? if <26.2 {*//*ContextualBarRenderer*//*?} else {*/ContextualBar/*?}*/ instance, net.minecraft.client.gui.GuiGraphicsExtractor graphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, Operation<Void> original, @Share("cli") LocalRef<CallbackInfo> ci, @Share("fge") LocalRef<FactoryGuiElement> elementLocalRef) {
-        ci.set(new CallbackInfo("renderContextualBar", true));
-        elementLocalRef.set(switch (instance) {
-            case /*? if <26.2 {*//*ExperienceBarRenderer*//*?} else {*/ExperienceBar/*?}*/ ignored -> FactoryGuiElement.EXPERIENCE_BAR;
-            case /*? if <26.2 {*//*LocatorBarRenderer*//*?} else {*/LocatorBar/*?}*/ ignored -> FactoryGuiElement.LOCATOR_BAR;
-            case /*? if <26.2 {*//*JumpableVehicleBarRenderer*//*?} else {*/JumpableVehicleBar/*?}*/ ignored -> FactoryGuiElement.JUMP_METER;
-            default -> null;
-        });
-        FactoryGuiElement factoryGuiElement = elementLocalRef.get();
-        if (factoryGuiElement != null) factoryGuiElement.prepareMixin(graphics, this, ci.get());
-        if (!ci.get().isCancelled()) original.call(instance, graphics/*? if <26.4 {*/, deltaTracker/*?}*/);
-    }
-
-    @WrapOperation(method = "extractHotbarAndDecorations", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/" + /*? if <26.2 {*//*"ContextualBarRenderer"*//*?} else {*/"ContextualBar"/*?}*/ + ";extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;" + /*? if <26.4 {*/"Lnet/minecraft/client/DeltaTracker;" + /*?}*/")V"))
-    public void renderExperienceBarReturn(/*? if <26.2 {*//*ContextualBarRenderer*//*?} else {*/ContextualBar/*?}*/ instance, net.minecraft.client.gui.GuiGraphicsExtractor graphics/*? if <26.4 {*/, DeltaTracker deltaTracker/*?}*/, Operation<Void> original, @Share("cli") LocalRef<CallbackInfo> ci, @Share("fge") LocalRef<FactoryGuiElement> elementLocalRef) {
-        if (!ci.get().isCancelled()) original.call(instance, graphics/*? if <26.4 {*/, deltaTracker/*?}*/);
-        FactoryGuiElement factoryGuiElement = elementLocalRef.get();
-        if (factoryGuiElement != null) factoryGuiElement.finalizeMixin(graphics, this);
-    }
-    //?} else {
-    /*// Thank you so much /s
-    @Unique
-    final ThreadLocal<CallbackInfo> ci = new ThreadLocal<>();
-    @Unique
-    final ThreadLocal<FactoryGuiElement> fge = new ThreadLocal<>();
-    @WrapOperation(method = "extractContextualInfoBarBackground", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/" + /^? if <26.2 {^/"ContextualBarRenderer"/^?} else {^//^"ContextualBar"^//^?}^/ + ";extractBackground(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
-    public void renderExperienceBar(/^? if <26.2 {^/ContextualBarRenderer/^?} else {^//^ContextualBar^//^?}^/ instance, net.minecraft.client.gui.GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
-        ci.set(new CallbackInfo("renderContextualBar", true));
-        fge.set(switch (instance) {
-            case /^? if <26.2 {^/ExperienceBarRenderer/^?} else {^//^ExperienceBar^//^?}^/ ignored -> FactoryGuiElement.EXPERIENCE_BAR;
-            case /^? if <26.2 {^/LocatorBarRenderer/^?} else {^//^LocatorBar^//^?}^/ ignored -> FactoryGuiElement.LOCATOR_BAR;
-            case /^? if <26.2 {^/JumpableVehicleBarRenderer/^?} else {^//^JumpableVehicleBar^//^?}^/ ignored -> FactoryGuiElement.JUMP_METER;
-            default -> null;
-        });
-        FactoryGuiElement factoryGuiElement = fge.get();
-        if (factoryGuiElement != null) factoryGuiElement.prepareMixin(graphics, this, ci.get());
-        if (!ci.get().isCancelled()) original.call(instance, graphics, deltaTracker);
-    }
-
-    @WrapOperation(method = "extractContextualInfoBar", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/contextualbar/" + /^? if <26.2 {^/"ContextualBarRenderer"/^?} else {^//^"ContextualBar"^//^?}^/ + ";extractRenderState(Lnet/minecraft/client/gui/GuiGraphicsExtractor;Lnet/minecraft/client/DeltaTracker;)V"))
-    public void renderExperienceBarReturn(/^? if <26.2 {^/ContextualBarRenderer/^?} else {^//^ContextualBar^//^?}^/ instance, net.minecraft.client.gui.GuiGraphicsExtractor graphics, DeltaTracker deltaTracker, Operation<Void> original) {
-        if (!ci.get().isCancelled()) original.call(instance, graphics, deltaTracker);
-        FactoryGuiElement factoryGuiElement = fge.get();
-        if (factoryGuiElement != null) factoryGuiElement.finalizeMixin(graphics, this);
-        fge.remove();ci.remove();
-    }
-    *///?}
-    //?} else {
+    //? if <1.21.6 {
     /*@Inject(method = "renderExperienceBar", at = @At("HEAD"), cancellable = true)
     public void renderExperienceBar(GuiGraphics guiGraphics, int i, CallbackInfo ci) {
         FactoryGuiElement.EXPERIENCE_BAR.prepareMixin(guiGraphics, this, ci);

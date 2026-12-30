@@ -130,7 +130,7 @@ public class AdvancedTextWidget extends SimpleLayoutRenderable implements GuiEve
 
     //? if >=26.1 {
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*/, int mouseX, int mouseY, float a/*?}*/) {
+    public void extractRenderState(GuiGraphicsExtractor graphics/*? if <26.4 {*//*, int mouseX, int mouseY, float a*//*?}*/) {
         int actualHeight = getY();
         for (int i1 = 0; i1 < lines.size(); i1++) {
             int lineHeight = heightPerLine[i1];
@@ -175,7 +175,7 @@ public class AdvancedTextWidget extends SimpleLayoutRenderable implements GuiEve
                     if (e >= actualHeight && e < actualHeight + lineHeight){
                         //? if >=1.21.11 {
                         ActiveTextCollector.ClickableStyleFinder clickableStyleFinder = new ActiveTextCollector.ClickableStyleFinder(Minecraft.getInstance().font, (int) d, (int) e);
-                        clickableStyleFinder.accept(0, Mth.floor(d - getX()), lines.get(i1)); // TODO WHAT WHAT WHAT WHAT WHAT
+                        clickableStyleFinder.accept(0, Mth.floor(d - getX()), lines.get(i1));
                         Style style = clickableStyleFinder.result();
                         //?} else {
                         /*Style style = Minecraft.getInstance().font.getSplitter().componentStyleAtWidth(lines.get(i1), Mth.floor(d - getX()));
@@ -215,7 +215,7 @@ public class AdvancedTextWidget extends SimpleLayoutRenderable implements GuiEve
     }
 
     @Override
-    public NarrationPriority narrationPriority() {
+    public NarrationPriority narrationPriority(/*? if >=26.4 {*/net.minecraft.client.gui.narration.NarrationTrigger narrationTrigger/*?}*/) {
         return NarrationPriority.NONE;
     }
 

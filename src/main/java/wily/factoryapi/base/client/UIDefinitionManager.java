@@ -133,7 +133,10 @@ public class UIDefinitionManager implements ResourceManagerReloadListener {
                     put("gui", Gui.class).
                     mapKeys(FactoryAPI::vanillaIdentifier).
                     build();
-    public static final ListMap<net.minecraft.resources.Identifier, Function<Screen, Screen>> DEFAULT_SCREENS_MAP = new ListMap.Builder<String, Function<Screen, Screen>>().put("title", s -> new TitleScreen()).put("options", s -> new OptionsScreen(s, Minecraft.getInstance().options/*? if >=26.1 && <26.3 {*//*, Minecraft.getInstance().level != null*//*?}*/)).put("language_select", s -> new LanguageSelectScreen(s, Minecraft.getInstance().options, Minecraft.getInstance().getLanguageManager())).
+    public static final ListMap<net.minecraft.resources.Identifier, Function<Screen, Screen>> DEFAULT_SCREENS_MAP = new ListMap.Builder<String, Function<Screen, Screen>>().
+            put("title", s -> new TitleScreen()).
+            put("options", s -> new OptionsScreen(s, Minecraft.getInstance().options/*? if >=26.1 && <26.3 {*//*, Minecraft.getInstance().level != null*//*?}*/)).
+            put("language_select", s -> new LanguageSelectScreen(s, Minecraft.getInstance().options, Minecraft.getInstance().getLanguageManager())).
             put("video_settings", s -> new VideoSettingsScreen(s,/*? if >=1.21 {*/Minecraft.getInstance() ,/*?}*/ Minecraft.getInstance().options)).
             put("skin_customization", s -> new SkinCustomizationScreen(s, Minecraft.getInstance().options)).
             put("online_options", s -> /*? if <1.21 {*//*OnlineOptionsScreen.createOnlineOptionsScreen(Minecraft.getInstance(), s, Minecraft.getInstance().options)*//*?} else {*/new OnlineOptionsScreen(s, Minecraft.getInstance().options)/*?}*/).
@@ -393,20 +396,20 @@ public class UIDefinitionManager implements ResourceManagerReloadListener {
         static void parseFillElements(UIDefinition uiDefinition, Function<UIAccessor, UIAccessor> accessorFunction, String elementName, Dynamic<?> element) {
             parseElements(uiDefinition, elementName, element, ElementType::parseNumber, "x", "y", "width", "height", "color", "order");
             parseTranslationElements(uiDefinition, elementName, element);
-            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> guiGraphics.fill(a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".x", 0) + a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".y", 0) + a.getInteger(elementName + ".height", 0), a.getInteger(elementName + ".color", 0xFFFFFFFF)))))));
+            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> guiGraphics.fill(a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".x", 0) + a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".y", 0) + a.getInteger(elementName + ".height", 0), a.getInteger(elementName + ".color", 0xFFFFFFFF)))))));
         }
 
         static void parseFillGradientElements(UIDefinition uiDefinition, Function<UIAccessor, UIAccessor> accessorFunction, String elementName, Dynamic<?> element) {
             parseElements(uiDefinition, elementName, element, ElementType::parseNumber, "x", "y", "width", "height", "color", "secondColor", "order");
             parseTranslationElements(uiDefinition, elementName, element);
-            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> guiGraphics.fillGradient(a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".x", 0) + a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".y", 0) + a.getInteger(elementName + ".height", 0), a.getInteger(elementName + ".color", 0xFFFFFFFF), a.getInteger(elementName + ".secondColor", 0xFFFFFFFF)))))));
+            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> guiGraphics.fillGradient(a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".x", 0) + a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".y", 0) + a.getInteger(elementName + ".height", 0), a.getInteger(elementName + ".color", 0xFFFFFFFF), a.getInteger(elementName + ".secondColor", 0xFFFFFFFF)))))));
         }
 
         static void parseBlitElements(UIDefinition uiDefinition, Function<UIAccessor, UIAccessor> accessorFunction, String elementName, Dynamic<?> element) {
             parseElement(uiDefinition, elementName, element, "texture", net.minecraft.resources.Identifier.CODEC);
             parseElements(uiDefinition, elementName, element, ElementType::parseNumber, "x", "y", "uvX", "uvY", "width", "height", "imageWidth", "imageHeight", "renderColor", "order", "amount");
             parseTranslationElements(uiDefinition, elementName, element);
-            uiDefinition.addStatic(UIDefinition.createAfterInitWithAmount(elementName, a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> a.getElement(elementName + ".texture", net.minecraft.resources.Identifier.class).ifPresent(t -> FactoryGuiGraphics.of(guiGraphics).blit(t, a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".uvX", 0), a.getInteger(elementName + ".uvY", 0), a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".height", 0), a.getInteger(elementName + ".imageWidth", 256), a.getInteger(elementName + ".imageHeight", 256))))))));
+            uiDefinition.addStatic(UIDefinition.createAfterInitWithAmount(elementName, a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> a.getElement(elementName + ".texture", net.minecraft.resources.Identifier.class).ifPresent(t -> FactoryGuiGraphics.of(guiGraphics).blit(t, a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".uvX", 0), a.getInteger(elementName + ".uvY", 0), a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".height", 0), a.getInteger(elementName + ".imageWidth", 256), a.getInteger(elementName + ".imageHeight", 256))))))));
         }
 
         static void parseTranslationElements(UIDefinition uiDefinition, String elementName, Dynamic<?> element) {
@@ -417,14 +420,14 @@ public class UIDefinitionManager implements ResourceManagerReloadListener {
             parseElement(uiDefinition, elementName, element, "sprite", net.minecraft.resources.Identifier.CODEC);
             parseElements(uiDefinition, elementName, element, ElementType::parseNumber, "x", "y", "width", "height", "renderColor", "order", "amount");
             parseTranslationElements(uiDefinition, elementName, element);
-            uiDefinition.addStatic(UIDefinition.createAfterInitWithAmount(elementName, a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> a.getElement(elementName + ".sprite", net.minecraft.resources.Identifier.class).ifPresent(t -> FactoryGuiGraphics.of(guiGraphics).blitSprite(t, a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".height", 0))))))));
+            uiDefinition.addStatic(UIDefinition.createAfterInitWithAmount(elementName, a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> a.getElement(elementName + ".sprite", net.minecraft.resources.Identifier.class).ifPresent(t -> FactoryGuiGraphics.of(guiGraphics).blitSprite(t, a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".height", 0))))))));
         }
 
         static void parseBlitCustomSpriteElements(UIDefinition uiDefinition, Function<UIAccessor, UIAccessor> accessorFunction, String elementName, Dynamic<?> element) {
             parseElement(uiDefinition, elementName, element, "sprite", net.minecraft.resources.Identifier.CODEC);
             parseElements(uiDefinition, elementName, element, ElementType::parseNumber, "x", "y", "width", "height", "textureWidth", "textureHeight", "uvX", "uvY", "renderColor", "order", "amount");
             parseTranslationElements(uiDefinition, elementName, element);
-            uiDefinition.addStatic(UIDefinition.createAfterInitWithAmount(elementName, a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> a.getElement(elementName + ".sprite", net.minecraft.resources.Identifier.class).ifPresent(t -> FactoryGuiGraphics.of(guiGraphics).blitSprite(t, a.getInteger(elementName + ".textureWidth", 0), a.getInteger(elementName + ".textureHeight", 0), a.getInteger(elementName + ".uvX", 0), a.getInteger(elementName + ".uvY", 0), a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".height", 0))))))));
+            uiDefinition.addStatic(UIDefinition.createAfterInitWithAmount(elementName, a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> a.getElement(elementName + ".sprite", net.minecraft.resources.Identifier.class).ifPresent(t -> FactoryGuiGraphics.of(guiGraphics).blitSprite(t, a.getInteger(elementName + ".textureWidth", 0), a.getInteger(elementName + ".textureHeight", 0), a.getInteger(elementName + ".uvX", 0), a.getInteger(elementName + ".uvY", 0), a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".width", 0), a.getInteger(elementName + ".height", 0))))))));
         }
 
         static void parseTextElements(UIDefinition uiDefinition, String elementName, Dynamic<?> element) {
@@ -436,7 +439,7 @@ public class UIDefinitionManager implements ResourceManagerReloadListener {
         static void parseDrawStringElements(UIDefinition uiDefinition, Function<UIAccessor, UIAccessor> accessorFunction, String elementName, Dynamic<?> element) {
             parseTextElements(uiDefinition, elementName, element);
             parseTranslationElements(uiDefinition, elementName, element);
-            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> a.getElement(elementName + ".component", Component.class).ifPresent(c -> guiGraphics./*? if >=26.1 {*/text/*?} else {*//*drawString*//*?}*/(Minecraft.getInstance().font, c, a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".color", 0xFFFFFFFF), a.getBoolean(elementName + ".shadow", true))))))));
+            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> a.getElement(elementName + ".component", Component.class).ifPresent(c -> guiGraphics./*? if >=26.1 {*/text/*?} else {*//*drawString*//*?}*/(Minecraft.getInstance().font, c, a.getInteger(elementName + ".x", 0), a.getInteger(elementName + ".y", 0), a.getInteger(elementName + ".color", 0xFFFFFFFF), a.getBoolean(elementName + ".shadow", true))))))));
         }
 
         static void parseDrawMultilineStringElements(UIDefinition uiDefinition, Function<UIAccessor, UIAccessor> accessorFunction, String elementName, Dynamic<?> element) {
@@ -464,7 +467,7 @@ public class UIDefinitionManager implements ResourceManagerReloadListener {
                 a.putBearer( elementName + ".index",index);
                 a.getElement(elementName + ".items", ItemStack[].class).ifPresent(stacks-> {
                     accessor.putStaticElement(elementName + ".amount",stacks.length);
-                    accessor.addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> {
+                    accessor.addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> {
                                 ItemStack s = stacks[a.getInteger(elementName+".index",0)];
                                 int x = a.getInteger(elementName + ".x", 0);
                                 int y = a.getInteger(elementName + ".y", 0);
@@ -488,11 +491,11 @@ public class UIDefinitionManager implements ResourceManagerReloadListener {
         }
 
         static void parseRenderItemElements(UIDefinition uiDefinition, Function<UIAccessor, UIAccessor> accessorFunction, String elementName, Dynamic<?> element) {
-            parseElements(uiDefinition, elementName, element, ElementType::parseBoolean,"isFake","allowDecorations");
+            parseElements(uiDefinition, elementName, element, ElementType::parseBoolean,"isFake", "allowDecorations");
             parseElement(uiDefinition, elementName, element, "item", (s,d) -> parseItemStackElement(s, d));
             parseElements(uiDefinition, elementName, element, ElementType::parseNumber, "x", "y", "order", "amount");
             parseTranslationElements(uiDefinition, elementName, element);
-            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*/, i, j, f/*?}*/) -> a.getElement(elementName + ".item", ItemStack.class).ifPresent(s-> {
+            uiDefinition.addStatic(UIDefinition.createAfterInit(a -> accessorFunction.apply(a).addRenderable(elementName, (a.createModifiableRenderable(elementName, (guiGraphics/*? if <26.4 {*//*, i, j, f*//*?}*/) -> a.getElement(elementName + ".item", ItemStack.class).ifPresent(s-> {
                 int x = a.getInteger(elementName + ".x", 0);
                 int y = a.getInteger(elementName + ".y", 0);
                 //? if >=26.1 {
