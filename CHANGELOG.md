@@ -1,4 +1,7 @@
+## Additions
+
+- Support for 26.3 and 26.4.1
+
 ## Fixes
 
-- Mixin refmap crash in 1.20.1 forge
-- Off-center text in the Factory Config screen in 26.1.2
+- Items couldn't be rendered outside a world with UI Definitions in versions >=26.1

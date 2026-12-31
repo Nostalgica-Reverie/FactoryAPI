@@ -605,9 +605,11 @@ public class FactoryAPIClient {
         /^EntityRenderersEvent.RegisterRenderers.BUS.addListener(e-> e.registerEntityRenderer(type.get(),provider));
         ^///?} else
         /^throw new AssertionError();^/
-        *///?} else {
+        *///?} else if fabric {
         Registry.register(BuiltInClientRegistries.ENTITY_RENDERER, ResourceKey.create(ClientRegistries.ENTITY_RENDERER, BuiltInRegistries.ENTITY_TYPE.getKey(type.get())), provider);
-        //?}
+        //?} else {
+        /*throw new RuntimeException("EntityRendererProvider's since 26.4 should be registered as other client registries (Forge and NeoForge only supports registering with register events or deferred registers)");
+        *///?}
     }
 
     public static void registerLayerDefinition(ModelLayerLocation location, Supplier<LayerDefinition> definition) {
